@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
 
 /* ---------- page: cream with staggered polka dots ---------- */
 body {
@@ -12,7 +12,9 @@ body {
   background-attachment: fixed !important;
   color: #6e5d4b !important;
   font-family: 'Dancing Script', cursive !important;
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 500 !important;
+  letter-spacing: .02em;
 }
 body *, .table, .table td, .table th, h1, h2, h3, h4, small, .small,
 .navbar, .breadcrumb, .panel, .btn, input, select, textarea, .footer {
@@ -232,6 +234,14 @@ input, select, textarea, .form-control {
   color: #6e5d4b !important;
   box-shadow: none !important;
 }
+
+/* ---------- readability: heavier text, no tiny text ---------- */
+body *, .table td, .table th, .panel, .sidebar, .breadcrumb, .navbar { font-weight: 500; }
+b, strong, h3, .cd-box b { font-weight: 600 !important; }
+h1 { font-weight: 500 !important; }
+small, .small { font-size: 92% !important; }
+.sidebar .panel-body, .sidebar .panel, .sidebar { font-size: 15px !important; }
+.sidebar .progress, .sidebar .progress-bar { font-size: 13px !important; line-height: 18px; }
 
 /* ---------- comment box ---------- */
 #commentBox {
