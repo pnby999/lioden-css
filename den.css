@@ -8,6 +8,7 @@ body {
     radial-gradient(#e4dccf 22%, transparent 23%) !important;
   background-size: 44px 44px !important;
   background-position: 0 0, 22px 22px !important;
+  background-repeat: repeat !important;
   background-attachment: fixed !important;
   color: #6e5d4b !important;
   font-family: 'Dancing Script', cursive !important;
@@ -231,6 +232,15 @@ input, select, textarea, .form-control {
   color: #6e5d4b !important;
   box-shadow: none !important;
 }
+
+/* ---------- comment box ---------- */
+#commentBox {
+  background: #faf7f2 !important;
+  border: 1px solid #c9bba8 !important;
+  border-radius: 8px !important;
+  color: #6e5d4b !important;
+}
+#commentBox .comment:nth-child(even) { background: rgba(120, 95, 70, .06) !important; }
 
 /* ---------- footer ---------- */
 .footer, .footer.white, .footer a {
