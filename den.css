@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap');
+
+/* ---------- page: cream with staggered polka dots ---------- */
+body {
+  background-color: #f4f0e8 !important;
+  background-image:
+    radial-gradient(#e4dccf 22%, transparent 23%),
+    radial-gradient(#e4dccf 22%, transparent 23%) !important;
+  background-size: 44px 44px !important;
+  background-position: 0 0, 22px 22px !important;
+  background-attachment: fixed !important;
+  color: #6e5d4b !important;
+  font-family: 'Dancing Script', cursive !important;
+  font-size: 16px;
+}
+body *, .table, .table td, .table th, h1, h2, h3, h4, small, .small,
+.navbar, .breadcrumb, .panel, .btn, input, select, textarea, .footer {
+  font-family: 'Dancing Script', cursive !important;
+}
+.container.main, .container.topbar, #pageContainer, .sidebar,
+.container.main > .row, center {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.container.main {
+  background: rgba(250, 247, 241, .55) !important;
+  border-left: 1px solid #e3dacd !important;
+  border-right: 1px solid #e3dacd !important;
+}
+
+a, a:visited, .table a { color: #7a6450 !important; text-decoration: none !important; border: 0 !important; }
+a:hover, .table a:hover { color: #9a7f63 !important; }
+
+/* ---------- top bar + nav ---------- */
+.container.topbar, .container.topbar a { color: #6e5d4b !important; font-size: 15px; }
+.navbar, .navbar-default {
+  background: #f7f3ec !important;
+  border: 1px solid #d6cab9 !important;
+  border-radius: 0 !important;
+  min-height: 46px;
+  box-shadow: none !important;
+}
+.navbar-brand img { display: none !important; }
+.navbar-default .navbar-nav > li > a {
+  color: #6e5d4b !important;
+  font-size: 18px;
+  text-shadow: none !important;
+  background: transparent !important;
+}
+.navbar-default .navbar-nav > li > a:hover { color: #a1866a !important; }
+.navbar-toggle { border: 1px solid #8f7c68 !important; border-radius: 4px !important; background: transparent !important; }
+.navbar-toggle .icon-bar { background: #8f7c68 !important; }
+.dropdown-menu { background: #f7f3ec !important; border: 1px solid #d6cab9 !important; }
+.dropdown-menu a { color: #6e5d4b !important; }
+
+/* ---------- breadcrumb + title ---------- */
+.breadcrumb {
+  background: transparent !important;
+  border: 1px solid #c9bba8 !important;
+  border-radius: 0 !important;
+  margin: 8px 0 18px !important;
+  color: #8f7c68 !important;
+  font-size: 16px;
+}
+.breadcrumb > li, .breadcrumb > .active { color: #6e5d4b !important; }
+.breadcrumb > li + li:before { color: #b8a993 !important; }
+h1 {
+  text-align: center !important;
+  color: #7a6450 !important;
+  font-size: 64px !important;
+  font-weight: 400 !important;
+  margin: 18px 0 6px !important;
+  text-shadow: none !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+h3, .h3 { color: #6e5d4b !important; font-weight: 400 !important; }
+
+/* ---------- my description boxes ---------- */
+.cd-tagline {
+  background: #faf7f2;
+  border: 1px solid #d3c6b4;
+  border-radius: 3px;
+  padding: 16px 14px 14px;
+  margin: 10px auto 70px;
+  font-size: 19px;
+  text-align: center;
+}
+.cd-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 12px;
+  border: 1px solid #c3b39e;
+  border-radius: 3px;
+  background: #fbf9f5;
+  font-size: 16px;
+  color: #6e5d4b;
+}
+.cd-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto 40px;
+}
+.cd-box {
+  flex: 0 1 300px;
+  background: #faf7f2;
+  border: 1px solid #d3c6b4;
+  border-radius: 12px;
+  padding: 16px 16px 18px;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: center;
+}
+.cd-box b { display: block; font-weight: 600; font-size: 19px; margin-bottom: 2px; }
+
+/* ---------- tables (lion info, player, attack, allies, clans) ---------- */
+.table, .table#about, .table#player, .table#attack, .table#allies, .table#clans {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 14px !important;
+}
+.table td, .table th, .table tr, .inner-table td {
+  background: transparent !important;
+  border: 0 !important;
+  color: #6e5d4b !important;
+}
+.table td.top, .table th, .table td.bottom {
+  background: #ebe4d8 !important;
+  color: #6e5d4b !important;
+  text-align: center;
+  font-size: 18px;
+  padding: 8px 10px !important;
+}
+.table#player td.top { text-align: left; font-size: 14px; }
+.table#player td.top .floatright, .table#player td.top small { font-size: 14px; }
+.table td.bottom { background: #ebe4d8 !important; }
+.table#about .xlarge, .table#about .bigger { font-size: 20px !important; font-weight: 400 !important; }
+.table td.right, .table td.right_odd { background: transparent !important; }
+.inner-table td.left {
+  background: #ece6db !important;
+  border: 3px solid #f4f0e8 !important;
+  font-size: 16px;
+  padding: 8px 10px !important;
+}
+.inner-table td.left b { font-weight: 400 !important; }
+.inner-table td.right { font-size: 17px; padding: 8px 10px !important; }
+.table hr { border-top: 1px solid #dcd1c2 !important; }
+.text-muted { color: #9a8a77 !important; }
+
+/* round lion headshot */
+#lion_image .lion-image-block {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  margin: 0 auto;
+}
+
+/* ---------- caves + mounds: soft grey tiles ---------- */
+#fraOrganizationBlock .center { padding: 6px 8px !important; }
+.cave-grid, .mound-grid {
+  background: #dedad4 !important;
+  border: 1px solid #cfc6ba !important;
+  border-radius: 4px !important;
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 8px;
+  color: #6e5d4b !important;
+  font-size: 16px;
+  box-shadow: none !important;
+}
+.cave-grid img, .mound-grid img, .cave-grid br, .mound-grid br { display: none !important; }
+
+/* ---------- dynasty / achievements / showcase / beetle book ---------- */
+.dynastylist .left {
+  background: #faf7f2 !important;
+  border: 1px solid #d3c6b4 !important;
+  border-radius: 3px !important;
+  padding: 6px 12px 10px !important;
+  text-align: center !important;
+}
+.dynastylist h3 { font-size: 18px !important; margin: 0 0 4px !important; }
+
+/* ---------- sidebar ---------- */
+.sidebar .panel, .panel, .panel-default {
+  background: #faf7f2 !important;
+  border: 1px solid #c9bba8 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  color: #6e5d4b !important;
+}
+.panel-heading, .panel-default > .panel-heading {
+  background: transparent !important;
+  border: 0 !important;
+  color: #6e5d4b !important;
+  font-size: 20px;
+}
+.sidebar h3, .sidebar h4, .sidebar .h3, .sidebar .h4 { font-size: 21px !important; color: #6e5d4b !important; }
+.progress {
+  background: #efe9df !important;
+  border: 1px solid #ddd2c2 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.progress-bar {
+  background: #d4c9b7 !important;
+  background-image: none !important;
+  color: #6e5d4b !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* ---------- buttons + inputs ---------- */
+.btn, .button, input[type=submit], button {
+  background: #fbf9f5 !important;
+  background-image: none !important;
+  border: 1px solid #c3b39e !important;
+  border-radius: 4px !important;
+  color: #6e5d4b !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+input, select, textarea, .form-control {
+  background: #fbf9f5 !important;
+  border: 1px solid #c3b39e !important;
+  color: #6e5d4b !important;
+  box-shadow: none !important;
+}
+
+/* ---------- footer ---------- */
+.footer, .footer.white, .footer a {
+  background: transparent !important;
+  color: #8f7c68 !important;
+}
+.footer { border-top: 1px dashed #c9bba8 !important; }
