@@ -275,3 +275,7 @@ input, select, textarea { background:#120d0b !important; color:#e6d3ad !importan
 a:hover { color:#f0b4a8 !important; }
 .progress-bar { background:linear-gradient(90deg,#76303a,#a8545e) !important; color:#f0deb4 !important; }
 ::selection { background:#84363f; color:#f0deb4; }
+.alert, .alert-info, .alert-success, .alert-warning, .alert-danger, .well { background:#181210 !important; color:#e6d3ad !important; border:1px solid #5a4520 !important; border-radius:8px !important; }
+.alert a { color:#e1c37f !important; }
+.progress { background:#201914 !important; }
+.progress, .progress-bar, .progress span { color:#f0deb4 !important; text-shadow:0 1px 2px #000; }
