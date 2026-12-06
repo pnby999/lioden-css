@@ -285,3 +285,5 @@ a > div.left, p > div.left, .col > div.left { background:#2a1416 !important; bac
 a > div.left:hover, p > div.left:hover { background:#84363f !important; }
 a > div.left, p > div.left a { color:#f0deb4 !important; }
 .feature { background:#2a1416 !important; background-image:none !important; color:#f0deb4 !important; border:1px solid #5a4520 !important; border-radius:6px !important; }
+div.left:not(.dynastylist *):not(.cd-box *) { background:#2a1416 !important; background-image:none !important; border:1px solid #5a4520 !important; border-radius:6px !important; color:#f0deb4 !important; }
+div.left:not(.dynastylist *) a { color:#f0deb4 !important; }
