@@ -816,7 +816,7 @@ h1::before, h1::after, .mw-card::before {
 .mw-hint a:hover { color: #fff8e6 !important; border-bottom-color: #fff8e6; }
 
 /* ---- Lioden Helper live mode: the controls really play 30s previews ---- */
-.mw-player.lh-live .mw-hint, .mw-player.lh-live .mw-song span:not(:first-child) { display: none; }
+.mw-player.lh-live .mw-song span:not(:first-child) { display: none; }
 .mw-player.lh-live .mw-song span, .mw-player.lh-live .mw-list .mw-t { animation: none !important; }
 .mw-player.lh-live .mw-list .mw-t,
 .mw-player.lh-live .mw-play, .mw-player.lh-live .mw-prev, .mw-player.lh-live .mw-next,
