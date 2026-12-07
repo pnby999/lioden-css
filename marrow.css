@@ -956,3 +956,10 @@ input[type=text], input[type=search], input:not([type]), textarea, [contentedita
   .mw-credit b { font-size: 21px; }
   .mw-credit div > span { font-size: 17px; }
 }
+
+/* finished goals */
+.mw-goal.mw-done > div > span { width: 100% !important; background: linear-gradient(90deg, #b08a3e, #f0deb4, #e1c37f); animation: mw-fill 2.4s cubic-bezier(.2, .8, .2, 1) both, mw-glint 3s ease-in-out 2.4s infinite alternate; }
+.mw-goal.mw-done > span { color: var(--mw-gold-hi); }
+.mw-goal.mw-done > span > span { color: var(--mw-gold); }
+.mw-goal.mw-done > span > span::after { content: "  \2713  done!"; color: #f0deb4; font-weight: 700; }
+@keyframes mw-glint { to { box-shadow: 0 0 14px rgba(240, 222, 180, .8); } }
