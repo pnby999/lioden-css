@@ -856,3 +856,103 @@ h1::before, h1::after, .mw-card::before {
   .mw-player .lh-vol { width: 64px; }
 }
 
+
+/* =================== marroW v4: profile cards, bug cursor, credit =================== */
+
+/* the little gold bug from the marroW shell as the mouse cursor */
+html, body, body *, a, a *, button, label, select, [class*="btn"] {
+  cursor: url(marrow-art/bug-cursor.png) 9 24, auto !important;
+}
+input[type=text], input[type=search], input:not([type]), textarea, [contenteditable] { cursor: text !important; }
+
+.mw-cards { flex: 0 1 440px; gap: 14px; }
+.mw-card { padding: 14px 18px 16px 70px; }
+.mw-card.mw-loves::before { background-image: url(https://www.knot-here.world/icons/NECKLACE.png); filter: drop-shadow(0 0 6px rgba(225,195,127,.35)) !important; }
+.mw-card b { margin-bottom: 8px; }
+
+/* chips */
+.mw-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.mw-chips > span {
+  display: inline-block;
+  padding: 3px 12px 4px;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--mw-gold-hi);
+  background: linear-gradient(180deg, rgba(132, 54, 63, .55), rgba(58, 15, 22, .75));
+  border: 1px solid rgba(225, 195, 127, .35);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 190, .12);
+  transition: transform .2s, box-shadow .2s;
+}
+.mw-chips > span:hover { transform: translateY(-2px); box-shadow: 0 0 12px rgba(225, 195, 127, .35); }
+.mw-chips.mw-love > span::before { content: "\2726  "; color: #c9ad6e; font-size: 12px; vertical-align: 1px; }
+.mw-chips.mw-love > span.mw-c-brak::before { content: "\266A  "; font-size: 14px; }
+.mw-chips.mw-love > span.mw-c-hash {
+  background: linear-gradient(180deg, #e1c37f, #b08a3e);
+  color: #2a1608;
+  border-color: #f0deb4;
+}
+.mw-chips.mw-love > span.mw-c-hash::before { content: "\2605  "; color: #5a1a20; }
+.mw-note { margin-top: 9px; font-size: 16px; font-style: italic; color: #cdb48a; }
+.mw-note::before { content: "\201C"; color: var(--mw-gold); margin-right: 2px; }
+.mw-note::after { content: "\201D"; color: var(--mw-gold); margin-left: 2px; }
+
+/* goals as quest bars */
+.mw-goal { margin: 6px 0 10px; }
+.mw-goal > span { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; color: var(--mw-ink); }
+.mw-goal > span > span { color: #c9ad6e; font-size: 14px; white-space: nowrap; }
+.mw-goal > div {
+  position: relative;
+  height: 9px;
+  margin-top: 4px;
+  border-radius: 99px;
+  background: rgba(5, 3, 4, .85);
+  border: 1px solid rgba(225, 195, 127, .25);
+  overflow: hidden;
+}
+.mw-goal > div > span {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #76303a, #e1c37f);
+  box-shadow: 0 0 8px rgba(225, 195, 127, .45);
+  animation: mw-fill 2.4s cubic-bezier(.2, .8, .2, 1) both;
+}
+.mw-goal.mw-g1 > div > span { width: 42%; }
+.mw-goal.mw-g2 > div > span { width: 6%; }
+.mw-goal.mw-g3 > div > span { width: 1.2%; min-width: 4px; }
+@keyframes mw-fill { from { width: 0; } }
+
+/* credit plaque */
+.mw-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 92%;
+  margin: 6px auto 34px;
+  padding: 10px 22px 10px 14px;
+  background: linear-gradient(180deg, rgba(58, 15, 22, .85), rgba(12, 8, 7, .9));
+  border: 1px solid rgba(225, 195, 127, .45);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .55), inset 0 0 0 4px rgba(12, 8, 7, .6), inset 0 0 0 5px rgba(225, 195, 127, .15);
+}
+.mw-credit > span.mw-bug {
+  flex: 0 0 auto;
+  width: 44px; height: 44px;
+  background: url(marrow-art/bug.png) center / contain no-repeat;
+  filter: drop-shadow(0 0 8px rgba(225, 195, 127, .5));
+  animation: mw-bob 3s ease-in-out infinite alternate;
+}
+@keyframes mw-bob { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-4px) rotate(4deg); } }
+.mw-credit > div { text-align: left; line-height: 1.3; }
+.mw-credit b { display: block; font-family: 'Eckmann', 'Macondo', serif !important; font-size: 19px; letter-spacing: .08em; color: var(--mw-gold); }
+.mw-credit div > span { font-size: 15px; color: #cdb48a; letter-spacing: .04em; }
+
+@media (max-width: 700px) {
+  .mw-cards { flex: 1 1 100%; }
+  .mw-card { font-size: 19px; }
+  .mw-chips > span, .mw-goal > span, .mw-note { font-size: 18px; }
+  .mw-credit b { font-size: 21px; }
+  .mw-credit div > span { font-size: 17px; }
+}
