@@ -963,3 +963,22 @@ input[type=text], input[type=search], input:not([type]), textarea, [contentedita
 .mw-goal.mw-done > span > span { color: var(--mw-gold); }
 .mw-goal.mw-done > span > span::after { content: "  \2713  done!"; color: #f0deb4; font-weight: 700; }
 @keyframes mw-glint { to { box-shadow: 0 0 14px rgba(240, 222, 180, .8); } }
+
+/* the bambi chip: rose pink with a beating heart, links to her den */
+.mw-chips.mw-love > span.mw-c-bambi {
+  background: linear-gradient(180deg, #f2b8c0, #c9707f);
+  color: #3a0f18;
+  border-color: #ffd9de;
+  box-shadow: 0 0 10px rgba(242, 160, 175, .45), inset 0 1px 0 rgba(255, 255, 255, .35);
+  animation: mw-bambi-glow 2.6s ease-in-out infinite alternate;
+}
+.mw-chips.mw-love > span.mw-c-bambi::before {
+  content: "\2665  "; color: #8a1630; font-size: 14px;
+  display: inline-block; animation: mw-heartbeat 1.3s ease-in-out infinite;
+}
+.mw-chips.mw-love > span.mw-c-bambi:hover { box-shadow: 0 0 18px rgba(255, 180, 195, .8); }
+@keyframes mw-bambi-glow { to { box-shadow: 0 0 16px rgba(242, 160, 175, .7), inset 0 1px 0 rgba(255, 255, 255, .35); } }
+@keyframes mw-heartbeat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1.05); } 45% { transform: scale(1.22); } }
+.mw-chips.mw-love > span.mw-c-bambi a, .mw-chips.mw-love > span.mw-c-bambi a:visited { color: #3a0f18 !important; font-weight: 700; text-shadow: 0 1px 0 rgba(255, 230, 235, .5) !important; }
+.mw-chips.mw-love > span.mw-c-bambi a:hover { color: #6b1426 !important; }
+.mw-chips.mw-love > span.mw-c-bambi::before { content: "\2665"; margin-right: 6px; }
