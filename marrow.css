@@ -800,8 +800,15 @@ h1::before, h1::after, .mw-card::before {
 }
 .mw-hint {
   padding: 0 16px 10px; text-align: center;
-  font-size: 12px; letter-spacing: .12em; color: #8a7450;
+  font-size: 13px; letter-spacing: .08em; color: #b99a63;
 }
+.mw-hint a {
+  color: var(--mw-gold-hi) !important;
+  font-size: 15px; letter-spacing: .06em;
+  border-bottom: 1px solid rgba(225,195,127,.45);
+  padding-bottom: 1px;
+}
+.mw-hint a:hover { color: #fff8e6 !important; border-bottom-color: #fff8e6; }
 
 /* ---- Lioden Helper live mode: the controls really play 30s previews ---- */
 .mw-player.lh-live .mw-hint, .mw-player.lh-live .mw-song span:not(:first-child) { display: none; }
