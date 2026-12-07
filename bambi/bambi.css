@@ -320,6 +320,13 @@ div.left:not(.dynastylist *) a { color: var(--bb-cream) !important; }
 .footer, .footer.white, .footer a { background: transparent !important; color: var(--bb-ink-soft) !important; }
 .footer { border-top: 1px solid var(--bb-line) !important; }
 
+
+/* ---------- a little Bambi for the mouse cursor (pointing with his nose) ---------- */
+html, body, body *, a, a *, button, [class*="btn"], label, select, .bb-s, .bb-card {
+  cursor: url(https://static.wikia.nocookie.net/disney/images/0/06/Bambi_-_Render.png/revision/latest/scale-to-width-down/44?format=original) 10 21, auto !important;
+}
+input[type=text], input[type=search], input:not([type]), textarea, [contenteditable] { cursor: text !important; }
+
 /* =====================================================================
    the den description: the dark forest
    ===================================================================== */
