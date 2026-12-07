@@ -627,8 +627,9 @@ h1::before, h1::after, .mw-card::before {
 }
 
 /* =================== marroW player (v3) ===================
-   Lioden strips <audio>/<iframe>, so for visitors every track is a link to the
-   official stream. Lioden Helper turns .mw-player into a real Apple Music embed. */
+   Lioden strips <audio>/<iframe> and scripts, so for visitors the player plays
+   nothing (no links, so nobody gets bounced off Lioden). Lioden Helper makes the
+   controls play Apple's official 30s previews in-page. */
 .mw-player {
   max-width: 760px;
   margin: 0 auto 28px;
@@ -649,7 +650,6 @@ h1::before, h1::after, .mw-card::before {
   background: repeating-linear-gradient(90deg, rgba(132,54,63,.10) 0 14px, rgba(0,0,0,0) 14px 28px);
 }
 /* record + sleeve */
-/* Lioden strips class="" from <a>, so the classes sit on a wrapping span */
 .mw-disc {
   position: relative;
   flex: 0 0 132px;
@@ -657,7 +657,6 @@ h1::before, h1::after, .mw-card::before {
   display: block;
   margin-right: 34px;
 }
-.mw-disc a { position: absolute; inset: 0; z-index: 2; }
 .mw-disc::before {          /* the vinyl peeking out */
   content: "";
   position: absolute;
@@ -748,7 +747,6 @@ h1::before, h1::after, .mw-card::before {
   box-shadow: 0 0 14px rgba(217,70,79,.45);
 }
 .mw-ctl .mw-play::before { content: "\25B6"; font-size: 17px; margin-left: 3px; color: var(--mw-gold-hi); }
-.mw-ctl .mw-play a { position: absolute; inset: 0; border-radius: 50%; }
 .mw-ctl .mw-play:hover { box-shadow: 0 0 22px rgba(225,195,127,.6); }
 .mw-eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-left: auto; }
 .mw-eq span {
@@ -760,15 +758,8 @@ h1::before, h1::after, .mw-card::before {
 .mw-eq span:nth-child(4) { animation-duration: .75s; }
 .mw-eq span:nth-child(5) { animation-duration: .95s; }
 @keyframes mw-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
-.mw-links { display: flex; gap: 8px; }
-.mw-links a {
-  padding: 3px 11px; border-radius: 999px; font-size: 13px;
-  border: 1px solid var(--mw-crimson); background: var(--mw-blood);
-  color: var(--mw-gold-hi) !important; text-decoration: none !important;
-}
-.mw-links a:hover { border-color: var(--mw-gold); }
 
-/* tracklist */
+/* tracklist (spans, not links: track id lives in the class, e.g. "mw-t i6814885748") */
 .mw-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -779,46 +770,58 @@ h1::before, h1::after, .mw-card::before {
   scrollbar-width: thin;
   scrollbar-color: #84363f transparent;
 }
-.mw-list a {
+.mw-list .mw-t {
   display: flex; align-items: baseline; gap: 10px;
   padding: 5px 8px;
   border-radius: 6px;
-  color: var(--mw-ink) !important;
-  text-decoration: none !important;
+  color: var(--mw-ink);
   font-size: 16px;
   counter-increment: mwt;
 }
-.mw-list a::before {
+.mw-list .mw-t::before {
   content: counter(mwt);
   flex: 0 0 18px; text-align: right;
   font-size: 13px; color: #9d8558;
 }
-.mw-list a span { margin-left: auto; font-size: 13px; color: #9d8558; }
-.mw-list a:hover { background: rgba(132,54,63,.35); color: var(--mw-gold-hi) !important; }
-.mw-list a:hover::before { content: "\25B6"; color: var(--mw-gold); }
+.mw-list .mw-t > span { margin-left: auto; font-size: 13px; color: #9d8558; }
+.mw-list .mw-t:hover { background: rgba(132,54,63,.35); color: var(--mw-gold-hi); }
 /* the first four take turns "playing", in time with the ticker */
-.mw-list a:nth-child(-n+4) { animation: mw-row 24s infinite; }
-.mw-list a:nth-child(2) { animation-delay: -18s; }
-.mw-list a:nth-child(3) { animation-delay: -12s; }
-.mw-list a:nth-child(4) { animation-delay: -6s; }
+.mw-list .mw-t:nth-child(-n+4) { animation: mw-row 24s infinite; }
+.mw-list .mw-t:nth-child(2) { animation-delay: -18s; }
+.mw-list .mw-t:nth-child(3) { animation-delay: -12s; }
+.mw-list .mw-t:nth-child(4) { animation-delay: -6s; }
 @keyframes mw-row {
   0%, 24%   { background: rgba(132,54,63,.42); color: var(--mw-gold-hi); }
   25%, 100% { background: transparent; }
 }
-
-/* Lioden Helper live mode: a real player replaces the pretend one */
-.mw-player.lh-live .mw-bar, .mw-player.lh-live .mw-song span:not(:first-child),
-.mw-player.lh-live .mw-np::before { display: none; }
-.mw-player.lh-live .mw-song span, .mw-player.lh-live .mw-list a { animation: none !important; }
-.mw-player.lh-live .mw-list a.lh-on { background: rgba(132,54,63,.42); color: var(--mw-gold-hi) !important; }
-.mw-player .lh-embed {
-  display: block; width: 100%; height: 175px; border: 0;
-  margin-top: 10px; border-radius: 10px; overflow: hidden;
-  color-scheme: dark;
+.mw-hint {
+  padding: 0 16px 10px; text-align: center;
+  font-size: 12px; letter-spacing: .12em; color: #8a7450;
 }
+
+/* ---- Lioden Helper live mode: the controls really play 30s previews ---- */
+.mw-player.lh-live .mw-hint, .mw-player.lh-live .mw-song span:not(:first-child) { display: none; }
+.mw-player.lh-live .mw-song span, .mw-player.lh-live .mw-list .mw-t { animation: none !important; }
+.mw-player.lh-live .mw-list .mw-t,
+.mw-player.lh-live .mw-play, .mw-player.lh-live .mw-prev, .mw-player.lh-live .mw-next,
+.mw-player.lh-live .mw-disc, .mw-player.lh-live .mw-bar { cursor: pointer; }
+.mw-player.lh-live .mw-list .mw-t:hover::before { content: "\25B6"; color: var(--mw-gold); }
+.mw-player.lh-live .mw-list .mw-t.lh-on { background: rgba(132,54,63,.42); color: var(--mw-gold-hi); }
+.mw-player.lh-live .mw-list .mw-t.lh-off { opacity: .4; }
+.mw-player.lh-live .mw-bar { height: 7px; margin: 3px 0; }
+.mw-player.lh-live .mw-bar span { animation: none; width: var(--lh-p, 0%); }
+.mw-player.lh-live:not(.lh-playing) .mw-eq span,
+.mw-player.lh-live:not(.lh-playing) .mw-disc::before { animation-play-state: paused; }
+.mw-player.lh-live:not(.lh-playing) .mw-np::before { animation: none; opacity: .35; }
+.mw-player.lh-playing .mw-play::before {   /* pause icon */
+  content: ""; width: 4px; height: 16px; margin: 0;
+  background: var(--mw-gold-hi); box-shadow: 8px 0 0 var(--mw-gold-hi); transform: translateX(-4px);
+}
+.mw-player .lh-time { font-size: 12px; color: #9d8558; margin-top: 4px; }
+.mw-player .lh-vol { width: 80px; accent-color: #b8474f; margin-left: 6px; cursor: pointer; }
 @media (max-width: 700px) {
   .mw-deck { flex-direction: column; text-align: center; }
   .mw-disc { margin-right: 60px; }
   .mw-list { grid-template-columns: 1fr; }
-  .mw-ctl, .mw-links { justify-content: center; }
+  .mw-ctl { justify-content: center; }
 }
