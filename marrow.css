@@ -649,14 +649,16 @@ h1::before, h1::after, .mw-card::before {
   background: repeating-linear-gradient(90deg, rgba(132,54,63,.10) 0 14px, rgba(0,0,0,0) 14px 28px);
 }
 /* record + sleeve */
-a.mw-disc {
+/* Lioden strips class="" from <a>, so the classes sit on a wrapping span */
+.mw-disc {
   position: relative;
   flex: 0 0 132px;
   height: 132px;
   display: block;
   margin-right: 34px;
 }
-a.mw-disc::before {          /* the vinyl peeking out */
+.mw-disc a { position: absolute; inset: 0; z-index: 2; }
+.mw-disc::before {          /* the vinyl peeking out */
   content: "";
   position: absolute;
   left: 46px; top: 6px;
@@ -670,7 +672,7 @@ a.mw-disc::before {          /* the vinyl peeking out */
   box-shadow: 0 4px 14px rgba(0,0,0,.7), 0 0 18px rgba(132,54,63,.35);
   animation: mw-spin 3.2s linear infinite;
 }
-a.mw-disc::after {           /* the sleeve */
+.mw-disc::after {           /* the sleeve */
   content: "";
   position: absolute;
   inset: 0;
@@ -678,7 +680,7 @@ a.mw-disc::after {           /* the sleeve */
   border: 2px solid #b08a3e;
   box-shadow: 0 8px 20px rgba(0,0,0,.7);
 }
-a.mw-disc:hover::before { left: 58px; transition: left .4s; }
+.mw-disc:hover::before { left: 58px; transition: left .4s; }
 @keyframes mw-spin { to { transform: rotate(360deg); } }
 
 .mw-now { flex: 1 1 auto; min-width: 0; }
@@ -689,7 +691,8 @@ a.mw-disc:hover::before { left: 58px; transition: left .4s; }
 @keyframes mw-blink { 50% { opacity: .2; } }
 .mw-song {             /* ticker: one title at a time */
   height: 40px;
-  overflow: hidden;
+  overflow: hidden !important;
+  contain: paint;
   margin: 2px 0 4px;
 }
 .mw-song span {
@@ -736,15 +739,17 @@ a.mw-disc:hover::before { left: 58px; transition: left .4s; }
   clip-path: polygon(0 0, 3px 0, 3px 45%, 100% 0, 100% 100%, 3px 55%, 3px 100%, 0 100%);
 }
 .mw-ctl .mw-next { transform: scaleX(-1); }
-.mw-ctl a.mw-play {
+.mw-ctl .mw-play {
+  position: relative;
   width: 42px; height: 42px; border-radius: 50%;
   display: grid; place-items: center;
   background: radial-gradient(circle at 35% 30%, #a8464f, #5a1720);
   border: 1px solid var(--mw-gold);
   box-shadow: 0 0 14px rgba(217,70,79,.45);
 }
-.mw-ctl a.mw-play::before { content: "\25B6"; font-size: 17px; margin-left: 3px; color: var(--mw-gold-hi); }
-.mw-ctl a.mw-play:hover { box-shadow: 0 0 22px rgba(225,195,127,.6); }
+.mw-ctl .mw-play::before { content: "\25B6"; font-size: 17px; margin-left: 3px; color: var(--mw-gold-hi); }
+.mw-ctl .mw-play a { position: absolute; inset: 0; border-radius: 50%; }
+.mw-ctl .mw-play:hover { box-shadow: 0 0 22px rgba(225,195,127,.6); }
 .mw-eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-left: auto; }
 .mw-eq span {
   width: 4px; height: 100%; background: linear-gradient(#e1c37f, #84363f);
@@ -813,7 +818,7 @@ a.mw-disc:hover::before { left: 58px; transition: left .4s; }
 }
 @media (max-width: 700px) {
   .mw-deck { flex-direction: column; text-align: center; }
-  a.mw-disc { margin-right: 60px; }
+  .mw-disc { margin-right: 60px; }
   .mw-list { grid-template-columns: 1fr; }
   .mw-ctl, .mw-links { justify-content: center; }
 }
