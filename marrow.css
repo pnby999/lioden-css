@@ -835,8 +835,9 @@ h1::before, h1::after, .mw-card::before {
   .mw-song, .mw-song span { height: 30px; line-height: 30px; }
   .mw-song span { font-size: 23px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mw-artist { font-size: 13px; margin-bottom: 8px; }
-  .mw-ctl { gap: 12px; margin-top: 10px; }
-  .mw-ctl .mw-play { width: 36px; height: 36px; }
+  .mw-ctl { gap: 9px; margin-top: 10px; }
+  .mw-ctl .mw-prev, .mw-ctl .mw-next { flex: 0 0 auto; }
+  .mw-ctl .mw-play { flex: 0 0 36px; width: 36px; height: 36px; }
   .mw-eq { height: 18px; }
   .mw-list { grid-template-columns: 1fr; padding: 8px 8px 12px; max-height: 260px; }
   .mw-list .mw-t { font-size: 15px; padding: 6px 8px; }
