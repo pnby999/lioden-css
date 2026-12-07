@@ -752,6 +752,11 @@ h1::before, h1::after, .mw-card::before {
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .mw-ctl .mw-play:hover { box-shadow: 0 0 22px rgba(225,195,127,.6); }
+/* the hosted player link (empty anchors, sized by CSS; Lioden strips inline style on <a>) */
+.mw-ctl .mw-play > a, .mw-disc > a {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 3;
+}
+.mw-ctl .mw-play > a { border-radius: 50%; }
 .mw-eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-left: auto; }
 .mw-eq span {
   width: 4px; height: 100%; background: linear-gradient(#e1c37f, #84363f);
