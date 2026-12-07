@@ -266,3 +266,31 @@ small, .small { font-size: 92% !important; }
   color: #8f7c68 !important;
 }
 .footer { border-top: 1px dashed #c9bba8 !important; }
+
+/* ---------- credit plaque (top of den) ---------- */
+.cd-credit {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: fit-content; max-width: 92%;
+  margin: 6px auto 26px; padding: 8px 22px 8px 12px;
+  background: #faf7f2;
+  border: 1px dashed #c3b39e;
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px #faf7f2, 0 0 0 5px #d3c6b4, 0 6px 14px rgba(110, 93, 75, .12);
+  text-align: left;
+}
+.cd-credit > span {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  background-color: #efe7da;
+  background-image: radial-gradient(#d6c5ae 24%, transparent 26%), radial-gradient(#d6c5ae 24%, transparent 26%);
+  background-size: 12px 12px; background-position: 0 0, 6px 6px;
+  border: 1px solid #c3b39e;
+  animation: cd-credit-roll 6s linear infinite;
+}
+@keyframes cd-credit-roll { to { background-position: 12px 0, 18px 6px; } }
+.cd-credit > div { line-height: 1.25; }
+.cd-credit b { display: block; font-size: 21px; font-weight: 700; color: #6e5d4b; }
+.cd-credit div > span { font-size: 16px; color: #9a8570; }
+@media (max-width: 700px) {
+  .cd-credit b { font-size: 24px; }
+  .cd-credit div > span { font-size: 19px; }
+}
