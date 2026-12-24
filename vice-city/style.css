@@ -164,6 +164,7 @@ body:has(> #fra_chatContainer)::before, body:has(> #fra_chatContainer)::after { 
 /* Lioden draws these as icons, so they must keep their own backgrounds */
 #fra_chatContainer .s-chat-message_menu { background: url(//static.lioden.com/images/layout/chat/ico-menu.png) center / contain no-repeat !important; filter: invert(1) brightness(1.6); }
 #fra_chatContainer #btnChatSettings { background: url(//static.lioden.com/images/layout/chat/ico-settings.png) center / contain no-repeat !important; filter: invert(1) brightness(1.6); }
+#fra_chatContainer #btnLoadNewMessages { background: url(//static.lioden.com/images/layout/chat/ico-refresh.png) center / contain no-repeat !important; filter: invert(1) brightness(1.6); }
 .emoteContainer button.emoteInput { background: url(//static.lioden.com/images/emotes/3.png) center / contain no-repeat !important; }
 .emoteList .emoteOption { background: transparent !important; }
 #fraChatSettingsMenu, #fraChatChannelMenu, #context-chatMenu { background: var(--violet) !important; border: 0 !important; border-radius: 0 !important; box-shadow: 0 6px 18px rgba(0, 0, 0, .5) !important; }
