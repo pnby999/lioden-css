@@ -132,12 +132,15 @@ h2, h3, .h3 { color: var(--paper) !important; font-weight: 700 !important; }
   background: var(--coral) !important; border: 0 !important; border-radius: 0 !important; color: var(--ink) !important;
   font-weight: 700 !important; text-shadow: none !important; box-shadow: none !important;
 }
+a.btn, a.btn:visited, a.btn:hover, a.button, a.button:visited, a.button:hover, .btn a, .btn a:visited, .btn a:hover, .button a, .button a:visited, .button a:hover, button a, button a:visited, button a:hover, a.orange, a.orange:visited, a.orange:hover, a > .btn, a > .button { color: var(--ink) !important; text-decoration: none !important; }
+.btn *, .button * { color: inherit !important; }
 .btn:hover, .button:hover, button:hover, input[type=submit]:hover { background: var(--yellow) !important; color: var(--ink) !important; }
 input, select, textarea, .form-control { background: var(--ink) !important; border: 0 !important; border-bottom: 2px solid var(--pink) !important; border-radius: 0 !important; color: var(--paper) !important; box-shadow: none !important; }
 input::placeholder { color: var(--mist) !important; opacity: 1; }
 div.left:not(.dynastylist *) { background: var(--stripes), var(--violet) !important; border: 0 !important; border-radius: 0 !important; color: var(--paper) !important; }
 a > div.left:hover { background: var(--stripes), var(--purple) !important; }
 #commentBox { background: var(--dusk) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: var(--paper) !important; }
+#commentBox { margin-bottom: 24px !important; }
 #commentBox .comment { background: transparent !important; border-color: transparent !important; color: var(--paper) !important; }
 #commentBox .comment:nth-child(even) { background: var(--dusk2) !important; }
 .footer, .footer.white, .footer a { background: transparent !important; color: var(--mist) !important; }
@@ -337,6 +340,15 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 .vc-night:hover .vc-lot::after { opacity: 0; animation: none; }
 .vc-night:hover .vc-neon { opacity: 0; animation: none; }
 .vc-night:hover .vc-pass { opacity: 1; transform: rotate(-2deg); }
+
+/* the sky behind Bean melts away at the sides too, wherever there is room for it */
+@media (min-width: 1200px) {
+  .vc-bean::before {
+    left: -170px; right: -170px; background-size: 150% auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 48%, transparent), linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, transparent, #000 22%, #000 48%, transparent), linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent); mask-composite: intersect;
+  }
+}
 
 /* ---------- phones: Lioden stays 600px wide and is zoomed out, so go bigger ---------- */
 @media (max-width: 700px) {
