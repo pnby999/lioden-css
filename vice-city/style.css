@@ -184,33 +184,31 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 .vc a, .vc a:hover { text-decoration: none !important; }
 .vc-h { display: block; font-family: var(--head); font-size: 58px; line-height: 1.1; color: var(--paper); text-transform: uppercase; }
 
-/* --- the credit: a beach plane towing separate letters, the way they really do it.
-       The plane is the one Rockstar painted into the sky of Karma's first picture. --- */
+/* --- the credit: a little beach plane parked beside the Bookmark button, towing separate letters.
+       The plane is the one Rockstar painted into the sky of Karma's first picture.
+       It sits outside .vc so that it is placed from the top of Lioden's own column. --- */
 .vc { position: relative; }
-.vc::before { content: ""; position: absolute; left: -15px; right: -15px; top: -70px; height: 430px; z-index: -1; background: var(--sky) 62% 0 / 165% auto no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%, #000 55%, transparent); mask-image: linear-gradient(180deg, transparent, #000 24%, #000 55%, transparent); }
-.vc-fly { position: relative; z-index: 6; display: flex; align-items: flex-start; justify-content: center; margin: 4px auto 0; animation: vc-bob 11s ease-in-out infinite; }
-.vc-plane { position: relative; flex: 0 0 124px; height: 51px; margin-top: 2px; transform: scaleX(-1) rotate(-4deg); background: var(--art1) -509.8px -121.7px / 1148.1px 642.9px no-repeat; -webkit-mask: url(cut1.webp) 0 0 / 100% 100%; mask: url(cut1.webp) 0 0 / 100% 100%; filter: brightness(.34) saturate(1.9); }
-.vc-tow { flex: 0 0 96px; height: 60px; margin: 12px 0 0 -46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 60' fill='none' stroke='%231d0838'%3E%3Cpath stroke-width='1.1' d='M0 21Q38 40 74 29M74 29L94 7M74 29L94 53'/%3E%3Cpath stroke-width='2.4' d='M94.6 5v50'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
-.vc-ad { padding-top: 12px; text-align: left; }
+.vc::before { content: ""; position: absolute; left: -15px; right: -15px; top: -80px; height: 400px; z-index: -1; background: var(--sky) 62% 0 / 165% auto no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%, #000 55%, transparent); mask-image: linear-gradient(180deg, transparent, #000 24%, #000 55%, transparent); }
+.vc-fly { position: absolute; z-index: 6; top: 24px; right: 120px; display: flex; align-items: flex-start; animation: vc-bob 9s ease-in-out infinite; }
+.vc-plane { flex: none; width: 64px; height: 26.3px; margin-top: 1px; transform: scaleX(-1) rotate(-4deg); background: var(--art1) -263.1px -62.8px / 592.6px 331.8px no-repeat; -webkit-mask: url(cut1.webp) 0 0 / 100% 100%; mask: url(cut1.webp) 0 0 / 100% 100%; filter: brightness(.3) saturate(1.9); }
+.vc-tow { flex: none; width: 46px; height: 32px; margin: 3px 0 0 -22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 32' fill='none' stroke='%231d0838'%3E%3Cpath d='M0 14Q18 23 35 16M35 16L45 4M35 16L45 28'/%3E%3Cpath stroke-width='1.8' d='M45 3v26'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.vc-ad { flex: none; width: max-content; padding-top: 3px; }
 .vc-ad a { display: block; white-space: nowrap; }
-.vc-ad b { display: flex; font-family: var(--head); font-weight: 400 !important; font-size: 47px; line-height: 1; text-transform: uppercase; color: var(--paper); }
+.vc-ad b { display: block; font-family: var(--head); font-weight: 400 !important; font-size: 22px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; color: var(--paper); }
 .vc-ad b > span {
-  display: block; font-family: inherit; padding: 2px 1.5px 0; height: 60px; line-height: 55px; min-width: 13px; margin-right: -.6px;
-  text-shadow: 2px 2px 0 var(--magenta), 4px 4px 0 var(--ink);
-  background: linear-gradient(var(--ink), var(--ink)) 0 3px / 100% 1.2px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 57px / 100% 1.2px no-repeat;
-  animation: vc-lift 1.7s ease-in-out infinite alternate, vc-lean 1.7s ease-in-out infinite alternate;
+  display: inline-block; vertical-align: top; text-align: center; font-family: inherit; padding: 0 .5px; height: 32px; line-height: 31px; min-width: 6px; margin-right: -.4px; text-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) 0 1px / 100% 1px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 30px / 100% 1px no-repeat;
+  animation: vc-lift 1.6s ease-in-out infinite alternate, vc-lean 1.6s ease-in-out infinite alternate;
 }
 .vc-ad a:hover b { color: var(--yellow); }
-.vc-ad > span { display: block; margin-top: 7px; text-align: right; font-size: 17px; font-weight: 700; color: var(--paper); text-shadow: 0 1px 2px var(--ink), 0 0 9px var(--ink); }
-@keyframes vc-bob { 0%, 100% { transform: translate(-9px, 3px); } 50% { transform: translate(11px, -5px); } }
-@keyframes vc-lift { from { translate: 0 -3.5px; } to { translate: 0 3.5px; } }
-@keyframes vc-lean { from { transform: skewY(-4.4deg); } to { transform: skewY(4.4deg); } }
-.vc-ad b > span:nth-child(1) { animation-delay: -10.20s, -9.35s; } .vc-ad b > span:nth-child(2) { animation-delay: -9.92s, -9.07s; } .vc-ad b > span:nth-child(3) { animation-delay: -9.63s, -8.78s; }
-.vc-ad b > span:nth-child(4) { animation-delay: -9.35s, -8.50s; } .vc-ad b > span:nth-child(5) { animation-delay: -9.07s, -8.22s; } .vc-ad b > span:nth-child(6) { animation-delay: -8.78s, -7.93s; }
-.vc-ad b > span:nth-child(7) { animation-delay: -8.50s, -7.65s; } .vc-ad b > span:nth-child(8) { animation-delay: -8.22s, -7.37s; } .vc-ad b > span:nth-child(9) { animation-delay: -7.93s, -7.08s; }
-.vc-ad b > span:nth-child(10) { animation-delay: -7.65s, -6.80s; } .vc-ad b > span:nth-child(11) { animation-delay: -7.37s, -6.52s; } .vc-ad b > span:nth-child(12) { animation-delay: -7.08s, -6.23s; }
-.vc-ad b > span:nth-child(13) { animation-delay: -6.80s, -5.95s; } .vc-ad b > span:nth-child(14) { animation-delay: -6.52s, -5.67s; } .vc-ad b > span:nth-child(15) { animation-delay: -6.23s, -5.38s; }
-.vc-ad b > span:nth-child(16) { animation-delay: -5.95s, -5.10s; } .vc-ad b > span:nth-child(17) { animation-delay: -5.67s, -4.82s; } .vc-ad b > span:nth-child(18) { animation-delay: -5.38s, -4.53s; }
+@keyframes vc-bob { 0%, 100% { transform: translate(-3px, 1px); } 50% { transform: translate(3px, -1.5px); } }
+@keyframes vc-lift { from { translate: 0 -1.4px; } to { translate: 0 1.4px; } }
+@keyframes vc-lean { from { transform: skewY(-4.2deg); } to { transform: skewY(4.2deg); } }
+.vc-ad b > span:nth-child(1) { animation-delay: -9.60s, -8.80s; } .vc-ad b > span:nth-child(2) { animation-delay: -9.33s, -8.53s; } .vc-ad b > span:nth-child(3) { animation-delay: -9.07s, -8.27s; }
+.vc-ad b > span:nth-child(4) { animation-delay: -8.80s, -8.00s; } .vc-ad b > span:nth-child(5) { animation-delay: -8.53s, -7.73s; } .vc-ad b > span:nth-child(6) { animation-delay: -8.27s, -7.47s; }
+.vc-ad b > span:nth-child(7) { animation-delay: -8.00s, -7.20s; } .vc-ad b > span:nth-child(8) { animation-delay: -7.73s, -6.93s; } .vc-ad b > span:nth-child(9) { animation-delay: -7.47s, -6.67s; }
+.vc-ad b > span:nth-child(10) { animation-delay: -7.20s, -6.40s; } .vc-ad b > span:nth-child(11) { animation-delay: -6.93s, -6.13s; } .vc-ad b > span:nth-child(12) { animation-delay: -6.67s, -5.87s; }
+.vc-ad b > span:nth-child(13) { animation-delay: -6.40s, -5.60s; } 
 
 /* --- the cover: slanted comic panels, with the two of them standing in front --- */
 .vc-cover { position: relative; height: 72cqw; margin-top: -2cqw; }
@@ -378,7 +376,6 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
   h1 { font-size: 58px !important; }
   .inner-table td.left, .inner-table td.right { padding: 6px 6px !important; font-size: 15px; }
   .vc::before { background-position: 20% 0; background-size: 210% auto; }
-  .vc-plane { margin-left: -14px; } .vc-tow { flex-basis: 84px; } .vc-ad b { font-size: 41px; } .vc-ad b > span { padding: 2px 1px 0; min-width: 11px; } .vc-ad > span { font-size: 19px; }
   .vc-about { grid-template-columns: 1fr; gap: 30px; }
   .vc-idwrap { width: 88%; margin: 0 auto; }
   .vc-text { font-size: 21px; } .vc-text > b { font-size: 27px; }
@@ -388,4 +385,4 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
   .vc-bean > b { font-size: 50px; } .vc-print > span { font-size: 19px; overflow-wrap: anywhere; } .vc-a2 > span { font-size: 14px; } .vc-row { gap: 16px; padding: 0 6px; }
   .vc-coupon { flex-wrap: wrap; } .vc-coupon img { width: 200px; } .vc-deal { font-size: 19px; } .vc-stub { flex: 1 0 100%; flex-direction: row; gap: 12px; align-items: baseline; border-left: 0; border-top: 3px dashed var(--ink); }
 }
-@media (prefers-reduced-motion: reduce) { .vc *, .vc *::before, .vc *::after { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .vc-fly, .vc-fly *, .vc *, .vc *::before, .vc *::after { animation: none !important; } }
