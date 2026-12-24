@@ -1,7 +1,7 @@
 /* =====================================================================
    Vice City - a den theme for Lioden, made by Snowdy for Karma (#377393)
    A fan theme. The GTA VI artwork (c) Rockstar Games is hotlinked from the
-   addresses Karma supplied and is not stored here. The palms, plane and
+   addresses Karma supplied and is not stored here. The palms and
    treeline are original.
    Fonts, all open licence: Anton, Mr Dafoe, Barlow, Covered By Your Grace.
    ===================================================================== */
@@ -137,8 +137,8 @@ a.btn, a.btn:visited, a.btn:hover, a.button, a.button:visited, a.button:hover, .
 .btn:hover, .button:hover, button:hover, input[type=submit]:hover { background: var(--yellow) !important; color: var(--ink) !important; }
 input, select, textarea, .form-control { background: var(--ink) !important; border: 0 !important; border-bottom: 2px solid var(--pink) !important; border-radius: 0 !important; color: var(--paper) !important; box-shadow: none !important; }
 input::placeholder { color: var(--mist) !important; opacity: 1; }
-div.left:not(.dynastylist *) { background: var(--stripes), var(--violet) !important; border: 0 !important; border-radius: 0 !important; color: var(--paper) !important; }
-a > div.left:hover { background: var(--stripes), var(--purple) !important; }
+div.left:not(.dynastylist *) { background: var(--violet) !important; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); border: 0 !important; border-radius: 0 !important; color: var(--paper) !important; }
+a > div.left:hover { background: var(--magenta) !important; }
 #commentBox { background: var(--dusk) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: var(--paper) !important; }
 #commentBox { margin-bottom: 24px !important; }
 #commentBox .comment { background: transparent !important; border-color: transparent !important; color: var(--paper) !important; }
@@ -183,17 +183,33 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 .vc a, .vc a:hover { text-decoration: none !important; }
 .vc-h { display: block; font-family: var(--head); font-size: 58px; line-height: 1.1; color: var(--paper); text-transform: uppercase; }
 
-/* --- banner plane: the credit --- */
-.vc-fly { position: relative; z-index: 6; display: flex; align-items: center; width: 640px; max-width: 100%; margin: -14px auto 0; animation: vc-bob 7s ease-in-out infinite; }
-.vc-fly > span { flex: 0 0 184px; height: 80px; background: url(plane.svg) left center / contain no-repeat; }
-.vc-fly > div {
-  flex: 1; margin-left: -1px; padding: 11px 22px 13px 26px; line-height: 1.15; color: var(--violet);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 450 80' preserveAspectRatio='none'%3E%3Cpath fill='%23fff1ea' d='M4 8C70 -4 110 14 190 9S330 -3 448 9L436 40 449 73C360 64 300 82 210 75S80 64 4 74Z'/%3E%3Cpath fill='%23C9349B' d='M0 4h6v74H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+/* --- the credit: a beach plane towing separate letters, the way they really do it.
+       The plane is the one Rockstar painted into the sky of Karma's first picture. --- */
+.vc { position: relative; }
+.vc::before { content: ""; position: absolute; left: -15px; right: -15px; top: -70px; height: 430px; z-index: -1; background: var(--sky) 62% 0 / 165% auto no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%, #000 55%, transparent); mask-image: linear-gradient(180deg, transparent, #000 24%, #000 55%, transparent); }
+.vc-fly { position: relative; z-index: 6; display: flex; align-items: flex-start; justify-content: center; margin: 4px auto 0; animation: vc-bob 11s ease-in-out infinite; }
+.vc-plane { position: relative; flex: 0 0 124px; height: 51px; margin-top: 2px; transform: scaleX(-1) rotate(-4deg); background: var(--art1) -509.8px -121.7px / 1148.1px 642.9px no-repeat; -webkit-mask: url(cut1.webp) 0 0 / 100% 100%; mask: url(cut1.webp) 0 0 / 100% 100%; filter: brightness(.34) saturate(1.9); }
+.vc-tow { flex: 0 0 96px; height: 60px; margin: 12px 0 0 -46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 60' fill='none' stroke='%231d0838'%3E%3Cpath stroke-width='1.1' d='M0 21Q38 40 74 29M74 29L94 7M74 29L94 53'/%3E%3Cpath stroke-width='2.4' d='M94.6 5v50'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.vc-ad { padding-top: 12px; text-align: left; }
+.vc-ad a { display: block; white-space: nowrap; }
+.vc-ad b { display: flex; font-family: var(--head); font-weight: 400 !important; font-size: 47px; line-height: 1; text-transform: uppercase; color: var(--paper); }
+.vc-ad b > span {
+  display: block; font-family: inherit; padding: 2px 1.5px 0; height: 60px; line-height: 55px; min-width: 13px; margin-right: -.6px;
+  text-shadow: 2px 2px 0 var(--magenta), 4px 4px 0 var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) 0 3px / 100% 1.2px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 57px / 100% 1.2px no-repeat;
+  animation: vc-lift 1.7s ease-in-out infinite alternate, vc-lean 1.7s ease-in-out infinite alternate;
 }
-.vc-fly b { display: block; font-family: var(--head); font-weight: 400 !important; font-size: 26px; letter-spacing: .02em; text-transform: uppercase; color: var(--magenta); }
-.vc-fly a:hover b { color: var(--violet); }
-.vc-fly div > span { font-size: 15px; font-weight: 700; color: var(--violet); }
-@keyframes vc-bob { 0%, 100% { transform: translate(-10px, 0) rotate(-1.6deg); } 50% { transform: translate(12px, -9px) rotate(-.4deg); } }
+.vc-ad a:hover b { color: var(--yellow); }
+.vc-ad > span { display: block; margin-top: 7px; text-align: right; font-size: 17px; font-weight: 700; color: var(--paper); text-shadow: 0 1px 2px var(--ink), 0 0 9px var(--ink); }
+@keyframes vc-bob { 0%, 100% { transform: translate(-9px, 3px); } 50% { transform: translate(11px, -5px); } }
+@keyframes vc-lift { from { translate: 0 -3.5px; } to { translate: 0 3.5px; } }
+@keyframes vc-lean { from { transform: skewY(-4.4deg); } to { transform: skewY(4.4deg); } }
+.vc-ad b > span:nth-child(1) { animation-delay: -10.20s, -9.35s; } .vc-ad b > span:nth-child(2) { animation-delay: -9.92s, -9.07s; } .vc-ad b > span:nth-child(3) { animation-delay: -9.63s, -8.78s; }
+.vc-ad b > span:nth-child(4) { animation-delay: -9.35s, -8.50s; } .vc-ad b > span:nth-child(5) { animation-delay: -9.07s, -8.22s; } .vc-ad b > span:nth-child(6) { animation-delay: -8.78s, -7.93s; }
+.vc-ad b > span:nth-child(7) { animation-delay: -8.50s, -7.65s; } .vc-ad b > span:nth-child(8) { animation-delay: -8.22s, -7.37s; } .vc-ad b > span:nth-child(9) { animation-delay: -7.93s, -7.08s; }
+.vc-ad b > span:nth-child(10) { animation-delay: -7.65s, -6.80s; } .vc-ad b > span:nth-child(11) { animation-delay: -7.37s, -6.52s; } .vc-ad b > span:nth-child(12) { animation-delay: -7.08s, -6.23s; }
+.vc-ad b > span:nth-child(13) { animation-delay: -6.80s, -5.95s; } .vc-ad b > span:nth-child(14) { animation-delay: -6.52s, -5.67s; } .vc-ad b > span:nth-child(15) { animation-delay: -6.23s, -5.38s; }
+.vc-ad b > span:nth-child(16) { animation-delay: -5.95s, -5.10s; } .vc-ad b > span:nth-child(17) { animation-delay: -5.67s, -4.82s; } .vc-ad b > span:nth-child(18) { animation-delay: -5.38s, -4.53s; }
 
 /* --- the cover: slanted comic panels, with the two of them standing in front --- */
 .vc-cover { position: relative; height: 72cqw; margin-top: -2cqw; }
@@ -341,8 +357,12 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 .vc-night:hover .vc-neon { opacity: 0; animation: none; }
 .vc-night:hover .vc-pass { opacity: 1; transform: rotate(-2deg); }
 
+@media (min-width: 701px) {
+  .vc::before, .vc-bean::before { -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%, #000 52%, transparent), linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent, #000 24%, #000 52%, transparent), linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); mask-composite: intersect; }
+}
 /* the sky behind Bean melts away at the sides too, wherever there is room for it */
 @media (min-width: 1200px) {
+  .vc::before { left: -170px; right: -170px; background-size: 135% auto; -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%, #000 55%, transparent), linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent, #000 24%, #000 55%, transparent), linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); mask-composite: intersect; }
   .vc-bean::before {
     left: -170px; right: -170px; background-size: 150% auto;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 48%, transparent), linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent); -webkit-mask-composite: source-in;
@@ -353,10 +373,11 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 /* ---------- phones: Lioden stays 600px wide and is zoomed out, so go bigger ---------- */
 @media (max-width: 700px) {
   body { font-size: 18px; }
-  .vc { overflow-x: clip; }
+  .container.main { overflow-x: clip; }
   h1 { font-size: 58px !important; }
   .inner-table td.left, .inner-table td.right { padding: 6px 6px !important; font-size: 15px; }
-  .vc-fly > span { flex-basis: 150px; height: 66px; }
+  .vc::before { background-position: 20% 0; background-size: 210% auto; }
+  .vc-plane { margin-left: -14px; } .vc-tow { flex-basis: 84px; } .vc-ad b { font-size: 41px; } .vc-ad b > span { padding: 2px 1px 0; min-width: 11px; } .vc-ad > span { font-size: 19px; }
   .vc-about { grid-template-columns: 1fr; gap: 30px; }
   .vc-idwrap { width: 88%; margin: 0 auto; }
   .vc-text { font-size: 21px; } .vc-text > b { font-size: 27px; }
