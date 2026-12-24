@@ -128,7 +128,31 @@ h2, h3, .h3 { color: var(--paper) !important; font-weight: 700 !important; }
 #fraCaveList > div:nth-child(6n+4) .cave-grid img { background: var(--art3) 50% 0% / 190% 190% no-repeat; }
 #fraCaveList > div:nth-child(6n+5) .cave-grid img { background: var(--art2) 0% 53% / 170% 170% no-repeat; }
 #fraCaveList > div:nth-child(6n+6) .cave-grid img { background: var(--art1) 22% 0% / 190% 190% no-repeat; }
-.dynastylist .left { text-align: center !important; }
+/* beetle mounds: bits of the highway sunset */
+.mound-grid { padding: 0 0 8px !important; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+.mound-grid:hover { background: var(--purple) !important; }
+.mound-grid img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; margin-bottom: 7px !important; object-fit: none; object-position: -4000px 0; transition: filter .25s; }
+.mound-grid img + br { display: none; }
+.mound-grid:hover img { filter: brightness(1.12) saturate(1.12); }
+#fraMoundList > div:nth-child(3n+3) .mound-grid img { background: var(--sky) 66.2% 83.4% / 310% 310% no-repeat; }
+#fraMoundList > div:nth-child(3n+2) .mound-grid img { background: var(--sky) 87.1% 2.5% / 369% 369% no-repeat; }
+#fraMoundList > div:nth-child(3n+1) .mound-grid img { background: var(--sky) 38.4% 63.3% / 417% 417% no-repeat; }
+/* King Dynasty, Pride Dynasty, Achievements, Showcase, Beetle Book. Lioden only shows its own pictures
+   here to the den's owner, so ours are drawn by the box itself and everyone sees them. */
+.dynastycollection { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 16px; }
+.dynastycollection::before, .dynastycollection::after, .dynastycollection > br { display: none !important; content: none !important; }
+.dynastylist { margin-bottom: 0 !important; }
+.dynastylist .left { text-align: center !important; padding: 0 0 8px !important; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.dynastylist .left:hover { background: var(--purple) !important; }
+.dynastylist .left img { display: none !important; }
+.dynastylist .left::before { content: ""; display: block; aspect-ratio: 5 / 2; margin-bottom: 8px; background-repeat: no-repeat; transition: filter .25s; }
+.dynastylist .left:hover::before { filter: brightness(1.12) saturate(1.12); }
+.dynastylist .left h3 { margin: 0 !important; padding: 0 14px 0 0; font-size: 19px !important; line-height: 1.25; }
+.dynastylist a[href*="/dynasty.php"] .left::before { background-image: var(--art2); background-size: 243.9% auto; background-position: 69.5% 0.0%; }
+.dynastylist a[href*="former_pride"] .left::before { background-image: var(--art1); background-size: 250.0% auto; background-position: 98.0% 18.0%; }
+.dynastylist a[href*="achievements"] .left::before { background-image: var(--art2); background-size: 220.3% auto; background-position: 0.0% 29.5%; }
+.dynastylist a[href*="showcase"] .left::before { background-image: var(--art3); background-size: 306.1% auto; background-position: 0.0% 94.8%; }
+.dynastylist a[href*="beetle-book"] .left::before { background-image: var(--sky); background-size: 213.3% auto; background-position: 5.9% 41.7%; }
 
 /* ---------- sidebar ---------- */
 .sidebar .panel, .panel, .panel-default { background: var(--dusk) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: var(--paper) !important; }
