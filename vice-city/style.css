@@ -113,6 +113,21 @@ h2, h3, .h3 { color: var(--paper) !important; font-weight: 700 !important; }
 #lion_image .lion-image-block { border-radius: 50% !important; overflow: hidden !important; margin: 6px auto; box-shadow: 0 0 0 7px var(--yellow), 0 0 0 14px var(--coral), 0 0 0 21px var(--magenta) !important; transform: scale(.88); }
 .cave-grid, .mound-grid, .dynastylist .left { background: var(--dusk) !important; border: 0 !important; border-radius: 0 !important; color: var(--paper) !important; box-shadow: none !important; }
 .cave-grid:hover { background: var(--purple) !important; }
+/* the pictures on the Unsorted, Nesting, Pride Overview and cave boxes become Karma's three.
+   The top row shows them whole; the caves use closer crops, so no two boxes look the same. */
+.cave-grid { clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); font-size: 15px; text-indent: -10px; }
+.cave-grid img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; margin-bottom: 7px !important; object-fit: none; object-position: -4000px 0; background: var(--art2) 0 0 / 100% 100% no-repeat; transition: filter .25s; }
+.cave-grid + br, .cave-grid img + br { display: none; }
+.cave-grid:hover img { filter: brightness(1.12) saturate(1.12); }
+.cave-grid img[src*="unsorted"] { background: var(--art1) 0 0 / 100% 100% no-repeat; }
+.cave-grid img[src*="nesting"] { background: var(--art2) 0 0 / 100% 100% no-repeat; }
+.cave-grid img[src*="prideoverview"] { background: var(--art3) 0 0 / 100% 100% no-repeat; }
+#fraCaveList > div:nth-child(6n+1) .cave-grid img { background: var(--art2) 96% 6% / 175% 175% no-repeat; }
+#fraCaveList > div:nth-child(6n+2) .cave-grid img { background: var(--art3) 100% 95% / 290% 290% no-repeat; }
+#fraCaveList > div:nth-child(6n+3) .cave-grid img { background: var(--art1) 87% 15% / 190% 190% no-repeat; }
+#fraCaveList > div:nth-child(6n+4) .cave-grid img { background: var(--art3) 50% 0% / 190% 190% no-repeat; }
+#fraCaveList > div:nth-child(6n+5) .cave-grid img { background: var(--art2) 0% 53% / 170% 170% no-repeat; }
+#fraCaveList > div:nth-child(6n+6) .cave-grid img { background: var(--art1) 22% 0% / 190% 190% no-repeat; }
 .dynastylist .left { text-align: center !important; }
 
 /* ---------- sidebar ---------- */
@@ -373,6 +388,7 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 @media (max-width: 700px) {
   body { font-size: 18px; }
   .container.main { overflow-x: clip; }
+  .cave-grid { font-size: 16px; }
   h1 { font-size: 58px !important; }
   .inner-table td.left, .inner-table td.right { padding: 6px 6px !important; font-size: 15px; }
   .vc::before { background-position: 20% 0; background-size: 210% auto; }
