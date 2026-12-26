@@ -104,6 +104,7 @@ h2, h3, .h3 { color: var(--white) !important; }
 .table td, .table th, .table tr, .inner-table td { background: transparent !important; border: 0 !important; color: var(--white) !important; }
 .table td.top, .table th, .table td.bottom { text-align: left; font-family: var(--head) !important; font-weight: 400 !important; font-size: 27px; line-height: 1.1; padding: 16px 22px 8px !important; color: #fff !important; text-shadow: none !important; }
 .table td.top *, .table th *, .table td.bottom * { font-family: inherit !important; font-weight: inherit !important; color: inherit !important; }
+.table td.bottom input[type=submit], .table td.bottom button, .table td.bottom .btn, .table td.bottom .button { font-family: var(--body) !important; font-weight: 700 !important; color: var(--navy) !important; }
 .table td.bottom { font-size: 20px; text-align: center; padding-bottom: 16px !important; color: var(--mint) !important; }
 .table#player td.top { font-size: 20px; } .table#about td.top, .table#about td.top .center { text-align: left !important; } .table#about .xlarge, .table#about .bigger { font-size: 32px !important; }
 .inner-table td.left { color: var(--mint) !important; padding: 7px 10px !important; } .inner-table td.right { padding: 7px 10px !important; font-weight: 600; }
@@ -267,7 +268,6 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 .bl-dr { display: flex; align-items: flex-end; justify-content: space-between; height: 7.6cqw; padding-bottom: 1cqw; border-bottom: .5cqw solid var(--navy); font-family: var(--head); font-weight: 900; font-size: 6.4cqw; line-height: .9; }
 .bl-dr span { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 8.4cqw; line-height: .8; color: #0a7f8c; }
 .bl-rx p { margin: 0 !important; position: relative; top: 1.1cqw; font-family: 'Pen', cursive; font-size: 5.2cqw; line-height: 5.2cqw; color: #0d1f9c; }
-.bl-rx p.bl-dx { margin-top: 5.2cqw !important; }
 .bl-rx p b { font-family: var(--body); font-weight: 700 !important; font-size: 2.1cqw; color: #0a6d7a; padding-right: 1cqw; }
 .bl-sig { position: absolute; right: 4.6cqw; bottom: 1.6cqw; font-family: 'Pen', cursive; font-size: 7cqw; line-height: 1; color: #0d1f9c; transform: rotate(-6deg); }
 
