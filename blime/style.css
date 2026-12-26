@@ -129,7 +129,7 @@ h2, h3, .h3 { color: var(--white) !important; }
 #fraCaveList > div:nth-child(4n+2) .cave-grid img { background-image: var(--shine), var(--s5); background-position: 15% 15%, 40% 42%; background-size: 17% 11%, 108% auto; }
 #fraCaveList > div:nth-child(4n+3) .cave-grid img { background-image: var(--shine), var(--s2); background-position: 15% 15%, 50% 40%; background-size: 17% 11%, 118% auto; }
 #fraCaveList > div:nth-child(4n+4) .cave-grid img { background-image: var(--shine), var(--s4); background-position: 15% 15%, 50% 38%; background-size: 17% 11%, 106% auto; }
-#fraCaveList, #fraMoundList { display: flex; flex-wrap: wrap; justify-content: center; }
+#fraCaveList, #fraMoundList { clear: both; display: flex; flex-wrap: wrap; justify-content: center; }
 #fraCaveList::before, #fraCaveList::after, #fraMoundList::before, #fraMoundList::after { display: none; }
 /* beetle mounds: a pile of fruit */
 .mound-grid img {
