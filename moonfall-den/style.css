@@ -113,7 +113,8 @@ h2, h3, h4, .h3 { color: var(--gold) !important; text-shadow: var(--out); }
 #pageContainer > center { display: flex; flex-direction: column; align-items: stretch; } #pageContainer > center > * { order: 2; } #pageContainer > center > #fraProfileContent { order: 0; } #pageContainer > center > .feature, #pageContainer > center > .alert { order: 1; }
 .mr-sec { position: relative; margin-bottom: 116px; }
 .mr-sec::before { content: ""; position: absolute; z-index: -1; inset: -90px -70px; background: radial-gradient(ellipse closest-side, rgba(255, 158, 84, .17), rgba(255, 120, 60, .07) 58%, transparent); pointer-events: none; }   /* a spotlight */
-.mr-h { display: block; font: 64px/1 var(--head); word-spacing: .12em; color: var(--gold); text-shadow: 0 .04em 0 #6b3a12, 0 .08em 0 var(--ink), 0 .1em .3em var(--ink); margin-bottom: 18px; }
+/* Lioden strips the class off <b>, so the titles go by where they are */
+.mr-note > b, .mr-goals > b, .mr-inv > b { display: block; font: 64px/1 var(--head); word-spacing: .12em; color: var(--gold); text-shadow: 0 .04em 0 #6b3a12, 0 .08em 0 var(--ink), 0 .1em .3em var(--ink); margin-bottom: 18px; }
 
 /* ---------- tonight: the record, and the programme ---------- */
 .mw-player { display: flex; align-items: flex-start; gap: 40px; }
@@ -164,9 +165,9 @@ h2, h3, h4, .h3 { color: var(--gold) !important; text-shadow: var(--out); }
 @keyframes mr-glance { 0%, 30% { --qx: 0; } 31%, 32% { --qx: .25; } 33%, 34% { --qx: .5; } 35%, 60% { --qx: .75; } 61%, 62% { --qx: .5; } 63%, 64% { --qx: .25; } 65%, 80% { --qx: 0; } 81%, 82% { --qx: -.25; } 83%, 95% { --qx: -.5; } 96%, 98% { --qx: -.25; } 100% { --qx: 0; } }
 @keyframes mr-blink { 0%, 95%, 100% { transform: none; } 97%, 98% { transform: scaleY(.04); } }
 @media (min-width: 1580px) { .mr-lurk { display: block; } }
-.mw-deck, .mr-h, .mr-inv > div:not(.mr-peek), .mr-goal { position: relative; z-index: 4; }
+.mw-deck, .mr-note > b, .mr-goals > b, .mr-inv > b, .mr-inv > div:not(.mr-peek), .mr-goal { position: relative; z-index: 4; }
 /* the baker counts your hashbrowns, and looks at whichever row you point at */
-.mr-goals { margin-top: 300px; } .mr-goals > .mr-h { margin-bottom: 104px; }
+.mr-goals { margin-top: 300px; } .mr-goals > b { margin-bottom: 104px; }
 .mr-baker { --h: 480px; --t: 10px; --w: 244px; --qx: 0; --qy: 0; right: -34px; top: -296px; transition: --bx .35s cubic-bezier(.3, .6, .3, 1), --by .35s cubic-bezier(.3, .6, .3, 1); --bx: 0; --by: 0; } .mr-baker:hover { --t: 0px; }
 @supports (width: round(1px, 1px)) { .mr-baker { --qx: calc(round(var(--bx) * 6, 1) / 6); --qy: calc(round(var(--by) * 2, 1) / 2); } }
 .mr-baker::before, .mr-baker::after { background: url(art/fingers.webp) 4px 53% / 66px 72px no-repeat, url(art/gap.webp) 0 0 / 100% 100% no-repeat; }
@@ -246,7 +247,7 @@ div.left:not(.dynastylist *) { background: none !important; border: 0 !important
 /* ---------- sidebar: straight on the curtain ---------- */
 .sidebar { position: relative; z-index: 3; padding: 0 0 0 38px !important; }
 .sidebar .panel, .panel, .panel-default { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; color: var(--bone) !important; margin-bottom: 22px !important; } .panel-body { padding: 0 !important; background: none !important; border: 0 !important; } .sidebar [class*="col-"] { padding: 0 !important; }
-.sidebar h3, .sidebar h4 { font-family: var(--head) !important; font-weight: 400 !important; font-size: 30px !important; line-height: 1; margin: 6px 0 8px !important; padding: 0 !important; background: none !important; border: 0 !important; word-spacing: .1em; } .sidebar h3 a, .sidebar h3 .floatright, .sidebar a h3 { color: var(--gold) !important; } .sidebar h3 div a { font-family: var(--body) !important; font-size: 16px; }
+.sidebar h3, .sidebar h4 { font-family: var(--head) !important; font-weight: 400 !important; font-size: 30px !important; line-height: 1; margin: 6px 0 8px !important; padding: 0 !important; background: none !important; border: 0 !important; word-spacing: .1em; } .sidebar h3 a, .sidebar h3 .floatright, .sidebar a h3 { color: var(--gold) !important; } .sidebar h3 div a { font-family: var(--body) !important; font-size: 16px; } .sidebar h3 > div { word-spacing: normal; } .sidebar h3 > div[style*="inline-block"] > * { display: inline-block !important; width: auto !important; min-width: 0 !important; min-height: 0 !important; height: auto !important; margin: 0 0 0 4px !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; font: 16px/1.2 var(--body) !important; color: var(--ember) !important; text-shadow: var(--out) !important; vertical-align: 3px; }   /* the chat's Hide button, small enough to sit beside Chat Room */
 .progress { position: relative; height: 24px !important; margin-bottom: 9px !important; background: #080506 !important; border: 0 !important; border-radius: 4px !important; box-shadow: 0 2px 0 #8d6424 !important; overflow: hidden; } .progress-bar { background: #8f3440 !important; box-shadow: none !important; } .progress div { color: var(--lit) !important; text-shadow: 0 1px 2px var(--ink), 0 0 5px var(--ink) !important; font-size: 15px; line-height: 24px; }
 
 /* ---------- buttons, inputs ---------- */
