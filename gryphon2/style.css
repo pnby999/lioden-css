@@ -19,7 +19,8 @@
   --grey: #696864; --char: #393938; --beige: #c0b6a7; --ink: #322825; --light: #c5c4c2;
   --pale: #e6ddcf; --soft: #594e48; --night: #211b19;
   --head: 'Digits', 'Fell', 'Aksara', 'IM Fell English', Georgia, serif; --body: 'Digits', 'Goudy', 'Aksara', 'Fell', Georgia, serif; --hand: 'Hand', 'Aksara', 'Fell', 'Segoe Script', cursive;
-  --p1: url(art/paper1.webp); --p2: url(art/paper2.webp); --c1: #cbbfad; --c2: #c5c4c2;   /* the plain colours show while the paper is loading */
+  --i-break: url(art/break.webp); --i-cliffs: url(art/cliffs.webp); --i-oak: url(art/oak.webp); --i-crag: url(art/crag.webp); --i-cloud1: url(art/cloud1.webp); --i-cloud2: url(art/cloud2.webp); --i-nest: url(art/nest.webp); --i-nest-front: url(art/nest-front.webp); --i-calls: url(art/calls.webp); --i-paper1: url(art/paper1.webp); --i-paper2: url(art/paper2.webp); --i-t-guardl: url(art/t-guardl.webp); --i-t-guardr: url(art/t-guardr.webp);
+  --p1: var(--i-paper1); --p2: var(--i-paper2); --c1: #cbbfad; --c2: #c5c4c2;   /* the plain colours show while the paper is loading */
   --edge: url(art/edge-x.webp) 0 0 / 100% 900px repeat-y, url(art/edge-y.webp) 0 0 / 1200px 100% repeat-x;
   --carve: 0 -1px 1px rgba(12, 8, 7, .85), 0 1px 0 rgba(230, 221, 207, .10);
   --torn: url(art/torn.webp) 0 0 / 100% 100% no-repeat;
@@ -30,10 +31,10 @@ html { background: var(--night) !important; overflow-x: clip; }
 body { position: relative; z-index: 0; overflow-x: clip; background: none !important; color: var(--pale) !important; font-family: var(--body) !important; font-size: 17px; line-height: 1.4; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(90deg, transparent 58%, rgba(24, 18, 16, .55) 74%), url(art/sky.webp) 62% 30% / cover; }
 /* one painting, from the spires down to the ravine, standing on the bottom of the page however long it gets */
-body::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(art/cliffs.webp) 50% 100% / max(1920px, 100vw) auto no-repeat; }
+body::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--i-cliffs) 50% 100% / max(1920px, 100vw) auto no-repeat; }
 .st-sky { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
-.st-sky span { position: absolute; left: -20%; top: -6%; width: 74vw; aspect-ratio: 1150 / 700; background: url(art/cloud1.webp) 0 0 / 100% 100%; animation: st-drift 90s ease-in-out infinite alternate; }
-.st-sky span:nth-child(2) { left: 30%; top: 40%; width: 86vw; aspect-ratio: 1300 / 340; background-image: url(art/cloud2.webp); opacity: .5; animation-duration: 70s; animation-direction: alternate-reverse; }
+.st-sky span { position: absolute; left: -20%; top: -6%; width: 74vw; aspect-ratio: 1150 / 700; background: var(--i-cloud1) 0 0 / 100% 100%; animation: st-drift 90s ease-in-out infinite alternate; }
+.st-sky span:nth-child(2) { left: 30%; top: 40%; width: 86vw; aspect-ratio: 1300 / 340; background-image: var(--i-cloud2); opacity: .5; animation-duration: 70s; animation-direction: alternate-reverse; }
 /* far off lightning: one slow, dim glow now and then */
 .st-sky span:nth-child(3) { left: 34%; top: -10%; width: 60vw; aspect-ratio: 1.4; background: radial-gradient(closest-side, rgba(214, 210, 204, .5), transparent); opacity: 0; animation: st-glow 19s ease-in-out infinite; }
 @keyframes st-drift { from { transform: translateX(-6vw); } to { transform: translateX(26vw); } }
@@ -103,7 +104,7 @@ h2, h3, .h3 { color: inherit !important; font-family: var(--head) !important; fo
 @keyframes st-perch { 0%, 42%, 58%, 100% { transform: none; } 46%, 54% { transform: rotate(-7deg) translateY(1px); } 50% { transform: rotate(-4deg) scaleY(.97); } }
 /* the king's portrait sits in a nest */
 #lion_image { position: relative; z-index: 0; padding: 6px 0 44px !important; }
-#lion_image::before, #lion_image::after { content: ""; position: absolute; left: -34px; right: -24px; bottom: -8px; aspect-ratio: 900 / 571; background: url(art/nest.webp) 0 0 / 100% 100%; z-index: -1; pointer-events: none; } #lion_image::after { background-image: url(art/nest-front.webp); z-index: 2; }
+#lion_image::before, #lion_image::after { content: ""; position: absolute; left: -34px; right: -24px; bottom: -8px; aspect-ratio: 900 / 571; background: var(--i-nest) 0 0 / 100% 100%; z-index: -1; pointer-events: none; } #lion_image::after { background-image: var(--i-nest-front); z-index: 2; }
 #lion_image .lion-image-block { margin: 8px auto 14px; border-radius: 50% 50% 50% 50% / 58% 58% 42% 42% !important; overflow: hidden !important; box-shadow: 0 0 0 3px #16100e, inset 0 0 30px #000, 0 8px 14px 6px rgba(8, 5, 4, .5) !important; transform: scale(.92); }
 
 /* ---------- the caves: an egg in a nest for each one, and somebody is home ---------- */
@@ -111,8 +112,8 @@ h2, h3, .h3 { color: inherit !important; font-family: var(--head) !important; fo
 .cave-grid + br, .cave-grid img + br, .mound-grid img + br { display: none; }
 .cave-grid img, .mound-grid img { display: block; box-sizing: border-box; height: auto !important; border: 0 !important; border-radius: 0 !important; object-fit: none; object-position: -4000px 0; max-width: none !important; }
 .cave-grid { --e: 4; z-index: 1; } .cave-grid:hover { z-index: 2; }
-.cave-grid img { width: 126% !important; aspect-ratio: 500 / 398; margin: 0 0 0 -13% !important; background: var(--bot) 45.8% 0 / 38% auto no-repeat, var(--in) 45.8% 0 / 38% auto no-repeat, url(art/nest.webp) 0 100% / 100% auto no-repeat; }
-.cave-grid::after { content: ""; position: absolute; left: -13%; top: 0; width: 126%; aspect-ratio: 500 / 398; background: url(art/nest-front.webp) 0 100% / 100% auto no-repeat; pointer-events: none; filter: drop-shadow(0 7px 6px rgba(8, 5, 4, .6)); }
+.cave-grid img { width: 126% !important; aspect-ratio: 500 / 398; margin: 0 0 0 -13% !important; background: var(--bot) 45.8% 0 / 38% auto no-repeat, var(--in) 45.8% 0 / 38% auto no-repeat, var(--i-nest) 0 100% / 100% auto no-repeat; }
+.cave-grid::after { content: ""; position: absolute; left: -13%; top: 0; width: 126%; aspect-ratio: 500 / 398; background: var(--i-nest-front) 0 100% / 100% auto no-repeat; pointer-events: none; filter: drop-shadow(0 7px 6px rgba(8, 5, 4, .6)); }
 .cave-grid::before { content: ""; position: absolute; z-index: 1; left: 22.8%; top: 0; width: 47.9%; aspect-ratio: 300 / 440; background: var(--top) 0 0 / 100% 100%; transform-origin: 82% 46%; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); pointer-events: none; }
 .cave-grid:hover::before, a:focus-visible .cave-grid::before { transform: translate(9%, -13%) rotate(27deg); } .cave-grid:hover img { animation: st-wobble .5s ease-in-out; }
 @keyframes st-wobble { 0%, 100% { transform: none; } 25% { transform: rotate(-1.2deg); } 60% { transform: rotate(1.2deg); } }
@@ -134,8 +135,8 @@ a:hover .cave-grid, a:hover .mound-grid, a:hover .dynastylist .left { color: #ff
 /* ---------- the dynasties: what griffins are supposed to guard ---------- */
 .dynastycollection { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; padding-top: 330px; }
 .dynastycollection > br { display: none !important; }
-.dynastycollection::before, .dynastycollection::after { content: "" !important; display: block !important; position: absolute; top: 44px; width: 372px; height: 260px; background: url(art/t-guardr.webp) 0 100% / contain no-repeat; left: -52px; filter: drop-shadow(0 18px 14px rgba(8, 5, 4, .8)); pointer-events: none; }
-.dynastycollection::after { left: auto; right: -46px; background: url(art/t-guardl.webp) 100% 100% / contain no-repeat; }
+.dynastycollection::before, .dynastycollection::after { content: "" !important; display: block !important; position: absolute; top: 44px; width: 372px; height: 260px; background: var(--i-t-guardr) 0 100% / contain no-repeat; left: -52px; filter: drop-shadow(0 18px 14px rgba(8, 5, 4, .8)); pointer-events: none; }
+.dynastycollection::after { left: auto; right: -46px; background: var(--i-t-guardl) 100% 100% / contain no-repeat; }
 .dynastylist .left { display: flex; flex-direction: column; } .dynastylist .left img { display: none !important; } .dynastylist .left h3 { margin: 0 !important; font-size: 23px !important; }
 .dynastylist .left::before { content: ""; height: 148px; margin: 0 6% 14px; background: var(--t) 50% 100% / contain no-repeat; filter: drop-shadow(0 12px 9px rgba(8, 5, 4, .85)); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), filter .35s; }
 .dynastylist .left:hover::before { transform: translateY(-9px) scale(1.05); filter: drop-shadow(0 18px 12px rgba(8, 5, 4, .8)) brightness(1.18); }
@@ -209,7 +210,7 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 /* --- the griffin comes down on the hippogriff --- */
 .st-fight { position: relative; z-index: 1; height: 112cqw; margin-top: -120px; }
 .st-fight > div { position: absolute; pointer-events: none; }
-.st-break { left: 0; top: 6cqw; width: 104cqw; aspect-ratio: 1280 / 900; background: url(art/break.webp) 0 0 / 100% 100%; }
+.st-break { left: 0; top: 6cqw; width: 104cqw; aspect-ratio: 1280 / 900; background: var(--i-break) 0 0 / 100% 100%; }
 .st-dive { left: 7cqw; top: 13cqw; width: 106cqw; aspect-ratio: 1280 / 770; transform: scaleX(-1) rotate(9deg); transition: translate .9s cubic-bezier(.4, 0, .2, 1); }
 .fg-griffin { position: absolute; inset: 0; animation: fg-hover 6s ease-in-out infinite; filter: drop-shadow(0 1.6cqw 1.8cqw rgba(12, 8, 7, .5)); }
 .fg-griffin div { position: absolute; inset: 0; }
@@ -226,11 +227,11 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 .st-hippo div { position: absolute; inset: 0; background: url(art/hippogriff.webp) 0 0 / 100% 100%; transform-origin: 42% 86%; animation: st-breathe 5s ease-in-out infinite; transition: rotate .5s cubic-bezier(.3, 1.4, .5, 1); filter: drop-shadow(0 .8cqw .8cqw rgba(12, 8, 7, .5)); }
 .st-fight:hover .st-hippo div { rotate: -7deg; }
 @keyframes st-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.008, 1.018) rotate(.6deg); } }
-.st-crag { left: -58cqw; top: 82cqw; width: 116cqw; aspect-ratio: 1300 / 897; background: url(art/crag.webp) 0 0 / 100% 100%; }
+.st-crag { left: -58cqw; top: 82cqw; width: 116cqw; aspect-ratio: 1300 / 897; background: var(--i-crag) 0 0 / 100% 100%; }
 
 /* --- the songs: a bird for each. Point at one and the shape of its song comes out, click it and the song plays --- */
 .fg-songs { position: relative; z-index: 2; height: 128cqw; margin-top: 4cqw; }
-.st-oak { position: absolute; left: -17cqw; top: -4cqw; width: 134cqw; aspect-ratio: 1400 / 1470; background: url(art/oak.webp) 0 0 / 100% 100%; pointer-events: none; }
+.st-oak { position: absolute; left: -17cqw; top: -4cqw; width: 134cqw; aspect-ratio: 1400 / 1470; background: var(--i-oak) 0 0 / 100% 100%; pointer-events: none; }
 .st-title { position: absolute; right: 1cqw; top: -13cqw; text-align: right; color: #f0e8dc; text-shadow: 0 0 1.6cqw #1a1412, 0 .2cqw .4cqw #1a1412; pointer-events: none; }
 .fg-by { font-family: var(--hand); font-size: 3.5cqw; line-height: 1.35; } 
 .fg-song { position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: 1; } .fg-song:hover { z-index: 3; }
@@ -243,7 +244,7 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 .fg-song:hover a::before, .fg-song a:focus-visible::before { animation: st-ruffle .42s ease-in-out 3; }
 @keyframes st-ruffle { 0%, 100% { transform: none; } 22% { transform: scale(1.09, .97) rotate(-2deg); } 48% { transform: scale(1.02, 1.03) rotate(1.6deg); } 74% { transform: scale(1.08, .98) rotate(-1.2deg); } }
 /* the shape of the real song, drawn from its sound */
-.fg-song::after { content: ""; position: absolute; pointer-events: none; left: var(--sx); top: var(--sy); width: 32cqw; height: 5cqw; background: #f6efe4; -webkit-mask: url(art/calls.webp) 0 calc((var(--n) - 1) * 100% / 6) / 100% 700%; mask: url(art/calls.webp) 0 calc((var(--n) - 1) * 100% / 6) / 100% 700%; clip-path: inset(0 100% 0 0); opacity: 0; filter: none; transform: scaleX(var(--sf, 1)) rotate(-4deg); }
+.fg-song::after { content: ""; position: absolute; pointer-events: none; left: var(--sx); top: var(--sy); width: 32cqw; height: 5cqw; background: #f6efe4; -webkit-mask: var(--i-calls) 0 calc((var(--n) - 1) * 100% / 6) / 100% 700%; mask: var(--i-calls) 0 calc((var(--n) - 1) * 100% / 6) / 100% 700%; clip-path: inset(0 100% 0 0); opacity: 0; filter: none; transform: scaleX(var(--sf, 1)) rotate(-4deg); }
 .fg-song:hover::after, .fg-song:focus-within::after { opacity: 1; clip-path: inset(0 0 0 0); transition: clip-path 1.5s linear .1s; }
 .fg-s1 { --n: 1; --b: url(art/b-hawk.webp); --r: 188 / 400; --w: 11.5cqw; --x: 9cqw; --y: -6cqw; --gap: -3cqw; --sx: -31cqw; --sy: -1cqw; --sf: -1; }
 .fg-s2 { --n: 2; --b: url(art/b-rook.webp); --r: 348 / 400; --w: 19cqw; --x: 76cqw; --y: 8cqw; --d: -1.4s; --tilt: 2deg; --sx: -29cqw; --sy: 3cqw; --sf: -1; }
@@ -286,6 +287,8 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 /* --- the pagedoll: whatever picture Kaika puts in stands on its own rock in the corner --- */
 .fg-doll { position: fixed; right: 0; bottom: 0; z-index: 100; width: 372px; height: 330px; pointer-events: none; }
 .fg-doll::before { content: ""; position: absolute; right: -40px; bottom: 0; width: 470px; height: 104px; background: url(perch.webp) 0 0 / 470px auto; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+/* load these first: the birds and eggs would otherwise queue behind every other picture on the page */
+.fg-doll::after { content: ""; position: absolute; width: 1px; height: 1px; opacity: 0; background: url(art/b-hawk.webp) 9px 9px no-repeat, url(art/b-rook.webp) 9px 9px no-repeat, url(art/b-tawny.webp) 9px 9px no-repeat, url(art/b-eared.webp) 9px 9px no-repeat, url(art/b-barn.webp) 9px 9px no-repeat, url(art/b-buzzard.webp) 9px 9px no-repeat, url(art/b-little.webp) 9px 9px no-repeat, url(art/egg1-bot.webp) 9px 9px no-repeat, url(art/egg1-top.webp) 9px 9px no-repeat, url(art/egg1-in.webp) 9px 9px no-repeat, url(art/egg2-bot.webp) 9px 9px no-repeat, url(art/egg2-top.webp) 9px 9px no-repeat, url(art/egg2-in.webp) 9px 9px no-repeat, url(art/egg3-bot.webp) 9px 9px no-repeat, url(art/egg3-top.webp) 9px 9px no-repeat, url(art/egg3-in.webp) 9px 9px no-repeat, url(art/egg4-bot.webp) 9px 9px no-repeat, url(art/egg4-top.webp) 9px 9px no-repeat, url(art/egg4-in.webp) 9px 9px no-repeat, url(art/egg5-bot.webp) 9px 9px no-repeat, url(art/egg5-top.webp) 9px 9px no-repeat, url(art/egg5-in.webp) 9px 9px no-repeat, url(art/egg6-bot.webp) 9px 9px no-repeat, url(art/egg6-top.webp) 9px 9px no-repeat, url(art/egg6-in.webp) 9px 9px no-repeat; }
 .fg-doll img { position: absolute; right: 12px; bottom: 62px; height: 240px; width: auto; max-width: 330px; object-fit: contain; object-position: 100% 100%; filter: drop-shadow(0 6px 5px rgba(8, 5, 4, .6)); }
 
 /* --- credit, by the Bookmark button: a feather writes it --- */
@@ -317,6 +320,7 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 
 /* ---------- phones: Lioden stays 600px wide and is zoomed out, so go bigger ---------- */
 @media (max-width: 700px) {
+  :root { --i-break: url(art/m/break.webp); --i-cliffs: url(art/m/cliffs.webp); --i-oak: url(art/m/oak.webp); --i-crag: url(art/m/crag.webp); --i-cloud1: url(art/m/cloud1.webp); --i-cloud2: url(art/m/cloud2.webp); --i-nest: url(art/m/nest.webp); --i-nest-front: url(art/m/nest-front.webp); --i-calls: url(art/m/calls.webp); --i-paper1: url(art/m/paper1.webp); --i-paper2: url(art/m/paper2.webp); --i-t-guardl: url(art/m/t-guardl.webp); --i-t-guardr: url(art/m/t-guardr.webp); }
   body { font-size: 19px; } .small, small { font-size: 17px !important; }
   #pageContainer > h1 { font-size: 64px !important; } .st-fight { margin-top: -84px; } .st-dive { left: 6cqw; } .st-hippo { left: -14cqw; } .st-crag { left: -49cqw; }
   .fg-song a span { font-size: 4.2cqw; } .fg-song a i { font-size: 2.8cqw; } .fg-by { font-size: 4.2cqw; } .fg-about { font-size: 5cqw; }
