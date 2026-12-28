@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noai, noimageai">
+<meta name="theme-color" content="#1f1a18">
+<title>Songs from False Gryphon's Den</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* the seven birds on one bough, with the song that is playing written out underneath */
+  body { margin: 0; min-height: 100vh; } body::after { display: none; }
+  main { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 14px 16px 50px; }
+  .fg-songs { height: auto; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1.6vh 1.5cqw; }
+  .fg-songs > .fg-h, .fg-songs > .fg-by { flex: 0 0 100%; text-align: center; color: #f0e8dc; text-shadow: 0 2px 10px #1a1412; } .fg-songs > .fg-by { margin-bottom: 1cqw; } .fg-h { font-size: max(6cqw, 46px); } .fg-by { font-size: max(2.4cqw, 21px); }
+  .fg-song { position: relative; left: auto; top: auto; width: 23cqw; }
+  .fg-song button { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; color: var(--ink) !important; }
+  .fg-song button::before { content: ""; height: min(21cqw, 23vh); aspect-ratio: var(--r); background: var(--b) 0 0 / 100% 100%; transform-origin: 50% 80%; animation: st-sit 5s ease-in-out infinite; animation-delay: var(--d, 0s); filter: drop-shadow(0 8px 7px rgba(12, 8, 7, .55)); }
+  .fg-song button span { margin-top: -6px; padding: 9px 20px 13px; white-space: nowrap; font-family: var(--hand); font-size: max(2.3cqw, 18px); line-height: 1.05; background: var(--c1) var(--p1) 40% 30% / 700px; -webkit-mask: var(--torn); mask: var(--torn); rotate: var(--tilt, -2deg); } .fg-song button i { display: none; }
+  .fg-song:hover button::before { animation: st-ruffle .42s ease-in-out 3; } .playing .fg-song.on button::before { animation: st-ruffle .9s ease-in-out infinite; } .fg-song:not(.on) button { opacity: .62; } .fg-song:hover button { opacity: 1; }
+  .fg-song::after { display: none; }
+  .fg-point { position: relative; flex: 0 0 100%; height: min(12cqw, 13vh); min-height: 70px; } .fg-point::before, .fg-point::after { content: ""; position: absolute; inset: 0 5cqw; background: rgba(240, 232, 220, .28); -webkit-mask: url(art/calls-full.webp) 0 calc(var(--row, 0) * 100% / 6) / 100% 700%; mask: url(art/calls-full.webp) 0 calc(var(--row, 0) * 100% / 6) / 100% 700%; } .fg-point::after { background: #f6efe4; clip-path: inset(0 calc(100% - var(--at, 0%)) 0 0); }
+  .deck { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 18px; color: #f0e8dc; }
+  .deck button { position: relative; flex: none; width: 52px; height: 52px; padding: 0 !important; background: none !important; box-shadow: none !important; }
+  .deck button::before { content: ""; position: absolute; inset: 26%; background: #f0e8dc; clip-path: polygon(0 0, 22% 0, 22% 42%, 100% 0, 100% 100%, 22% 58%, 22% 100%, 0 100%); }
+  .deck button.next::before { transform: scaleX(-1); }
+  .deck button.play { width: 70px; height: 70px; } .deck button.play::before { inset: 20%; clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
+  .playing .deck button.play::before { clip-path: polygon(8% 0, 38% 0, 38% 100%, 62% 100%, 62% 0, 92% 0, 92% 100%, 8% 100%); }
+  .deck p { flex: 0 1 430px; margin: 0; font-family: var(--hand); font-size: 24px; line-height: 1.2; }
+  .deck input { width: 150px; min-width: 90px; accent-color: #c0b6a7; background: none !important; }
+  @media (max-width: 700px) { .fg-song { width: 30cqw; } .fg-song button::before { height: min(30cqw, 17vh); } .fg-song button span { font-size: 17px; padding: 8px 10px 11px; } .deck { flex-wrap: wrap; } .deck p { order: 9; flex: 0 0 100%; text-align: center; } }
+  :focus-visible { outline: 2px solid #f0e8dc; outline-offset: 2px; }
+  .back { display: block; margin-top: 34px; text-align: center; font-family: var(--head); font-size: 22px; color: #f0e8dc !important; }
+</style>
+</head>
+<body>
+<div class="st-sky"><span></span><span></span><span></span></div>
+<main>
+  <div class="fg"><div class="fg-songs" id="book">
+    <div class="fg-h">Songs</div><div class="fg-by">by Sore Ze Band</div>
+    <div class="fg-point"></div>
+    <div class="deck"><button class="prev" aria-label="previous song"></button><button class="play" aria-label="play or pause"></button><button class="next" aria-label="next song"></button><p id="say" aria-live="polite">finding the songs...</p><input id="vol" type="range" min="0" max="1" step="0.05" aria-label="volume"></div>
+  </div></div>
+  <a class="back" href="https://www.lioden.com/territory.php?id=474484">back to the den</a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var SONGS = [[1360186623, 'Bebas', '4:42'], [1360187065, 'Somos Libres', '3:42'], [1360187523, 'Lihat', '4:36'], [1360201513, 'Setengah Lima', '4:15'], [1562637720, 'Sssst...', '4:29'], [1360201258, 'Senyum Dari Selatan', '3:50'], [1360187052, 'Mata Berdebu', '4:15']];
+  var book = document.getElementById('book'), say = document.getElementById('say'), vol = document.getElementById('vol'), point = book.querySelector('.fg-point');
+  var audio = new Audio(), src = {}, rows = [], now = 0, wants = false;
+  audio.preload = 'auto';
+  SONGS.forEach(function (s, i) {
+    var row = document.createElement('div'), b = document.createElement('button'), n = document.createElement('span'), t = document.createElement('i');
+    row.className = 'fg-song fg-s' + (i + 1); b.type = 'button'; n.textContent = s[1]; t.textContent = s[2]; b.append(n, t); row.append(b); book.insertBefore(row, point); rows.push(row);
+    b.addEventListener('click', function () { if (i === now && !audio.paused) audio.pause(); else pick(i, true); });
+  });
+  function pick(i, go) {
+    var same = i === now && audio.src; now = (i + SONGS.length) % SONGS.length; rows.forEach(function (r, k) { r.classList.toggle('on', k === now); }); point.style.setProperty('--row', now);
+    if (!same) { point.style.setProperty('--at', '0%'); audio.src = src[SONGS[now][0]] || ''; }
+    if (go) play(); else say.textContent = 'press play to hear ' + SONGS[now][1];
+  }
+  function play() {
+    wants = true; if (!src[SONGS[now][0]]) { say.textContent = 'this one will not load right now'; return; }
+    var p = audio.play(); if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') say.textContent = 'press play to hear ' + SONGS[now][1]; });
+  }
+  audio.addEventListener('play', function () { book.classList.add('playing'); say.textContent = 'playing ' + SONGS[now][1] + ', a 30 second bit of it'; });
+  audio.addEventListener('pause', function () { book.classList.remove('playing'); if (!audio.ended) say.textContent = 'paused'; });
+  audio.addEventListener('ended', function () { pick(now + 1, true); });
+  audio.addEventListener('error', function () { if (audio.getAttribute('src')) say.textContent = 'this one will not load right now'; });
+  (function tick() { if (audio.duration) point.style.setProperty('--at', (audio.currentTime / audio.duration * 100).toFixed(2) + '%'); requestAnimationFrame(tick); })();
+  book.querySelector('.prev').onclick = function () { pick(now - 1 + SONGS.length, wants); }; book.querySelector('.next').onclick = function () { pick(now + 1, wants); };
+  book.querySelector('.play').onclick = function () { if (audio.paused) play(); else { wants = false; audio.pause(); } };
+  try { audio.volume = +(localStorage.getItem('fg-vol') || 0.6); } catch (e) { audio.volume = 0.6; } vol.value = audio.volume;
+  vol.oninput = function () { audio.volume = +vol.value; try { localStorage.setItem('fg-vol', vol.value); } catch (e) {} };
+  var start = Math.min(SONGS.length, Math.max(1, parseInt(new URLSearchParams(location.search).get('s'), 10) || 1)) - 1;
+  fetch('https://itunes.apple.com/lookup?country=ID&id=' + SONGS.map(function (s) { return s[0]; }).join(',')).then(function (r) { return r.json(); }).then(function (d) {
+    d.results.forEach(function (x) { if (x.previewUrl) src[x.trackId] = x.previewUrl; }); now = -1; pick(start, true);
+  }).catch(function () { say.textContent = 'the songs could not load, try again in a minute'; });
+})();
+</script>
+</body>
+</html>
