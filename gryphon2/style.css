@@ -308,8 +308,12 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 .fg-fall span:nth-child(5) { left: -1%; background-image: url(art/f5.webp); width: 130px; height: 130px; filter: blur(3px); animation-duration: 21s; animation-delay: -9s; }
 @keyframes fg-fall { 0% { transform: translate(0, 0) rotate(-30deg); } 20% { transform: translate(60px, 24vh) rotate(34deg); } 40% { transform: translate(-22px, 50vh) rotate(-26deg); } 60% { transform: translate(54px, 76vh) rotate(38deg); } 80% { transform: translate(-14px, 102vh) rotate(-20deg); } 100% { transform: translate(40px, 128vh) rotate(24deg); } }
 
-/* smaller screens: no empty sides, so no falling feathers, and the pagedoll takes up less room */
-@media (max-width: 1450px) { .fg-fall { display: none; } .fg-doll { zoom: .72; } }
+/* smaller screens: no empty sides, so only three small faint feathers, falling behind everything, and the pagedoll takes up less room */
+@media (max-width: 1450px) {
+  .fg-fall { opacity: .6; } .fg-fall span:nth-child(n+4) { display: none; } .fg-fall span:nth-child(-n+3) { width: 58px; height: 58px; }
+  .fg-fall span:nth-child(1) { left: 6%; } .fg-fall span:nth-child(2) { left: 80%; } .fg-fall span:nth-child(3) { left: 44%; }
+  .fg-doll { zoom: .72; }
+}
 
 /* ---------- phones: Lioden stays 600px wide and is zoomed out, so go bigger ---------- */
 @media (max-width: 700px) {
@@ -319,7 +323,7 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
   .fg-s4 { --x: 6cqw; } .fg-s2 { --x: 72cqw; } .st-page .fg-h { left: 12cqw; }
   #fraOrganizationBlock > div:nth-child(3), #fraCaveList > div:nth-child(odd):last-child { float: none; width: 100%; clear: both; } #fraOrganizationBlock > div:nth-child(3) > a, #fraCaveList > div:nth-child(odd):last-child > a { display: block; width: 50%; margin: 0 auto; }
   .fg-tag a, .fg-tag a:visited { font-size: 3.7cqw; } .fg-tag a span, .fg-t4 a::after { font-size: 3.1cqw; }
-  .fg-doll { zoom: .5; } .fg-fall { display: none; }
+  .fg-doll { zoom: .5; }
   .table { padding: 18px 20px 26px; } .inner-table td.left, .inner-table td.right { padding: 6px !important; font-size: 17px; }
   .dynastycollection { padding-top: 230px; } .dynastycollection::before, .dynastycollection::after { width: 270px; height: 190px; left: -8px; } .dynastycollection::after { left: auto; right: -8px; }
 }
