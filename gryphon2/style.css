@@ -285,8 +285,8 @@ input[type=text], input[type=search], input:not([type]), textarea { cursor: text
 
 /* --- the pagedoll: whatever picture Kaika puts in stands on its own rock in the corner --- */
 .fg-doll { position: fixed; right: 0; bottom: 0; z-index: 100; width: 372px; height: 330px; pointer-events: none; }
-.fg-doll::before { content: ""; position: absolute; right: -40px; bottom: 0; width: 470px; height: 118px; background: url(art/crag.webp) -735px -6px / 1240px auto; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
-.fg-doll img { position: absolute; right: 12px; bottom: 66px; height: 240px; width: auto; max-width: 330px; object-fit: contain; object-position: 100% 100%; filter: drop-shadow(0 6px 5px rgba(8, 5, 4, .6)); }
+.fg-doll::before { content: ""; position: absolute; right: -40px; bottom: 0; width: 470px; height: 104px; background: url(perch.webp) 0 0 / 470px auto; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+.fg-doll img { position: absolute; right: 12px; bottom: 62px; height: 240px; width: auto; max-width: 330px; object-fit: contain; object-position: 100% 100%; filter: drop-shadow(0 6px 5px rgba(8, 5, 4, .6)); }
 
 /* --- credit, by the Bookmark button: a feather writes it --- */
 .fg-credit { position: absolute; z-index: 6; top: 15px; right: 136px; width: 214px; height: 48px; }
